@@ -1,0 +1,135 @@
+{
+  "pins": {
+    "Text-To-SQL": "82c58525974191ba3f4804fa89a23ce842905de9",
+    "pm-agent-system-public": "9a20cfa01a5dcfed486121b73add94e5d24953cf",
+    "ai-radar-agent": "5c8e5747db45cadf3e0cacbfa0d846cd0f1a48ff"
+  },
+  "sql": [
+    {
+      "id": "S1",
+      "level": "L1",
+      "metrics": [
+        "DAU"
+      ],
+      "sql": "SELECT\n  session_date,\n  COUNT(DISTINCT user_id) AS dau\nFROM user_sessions\nWHERE session_date = '2026-06-01'\nGROUP BY session_date\nORDER BY session_date;",
+      "rows": [
+        [
+          [
+            "2026-06-01",
+            3
+          ]
+        ],
+        [
+          [
+            "2026-06-01",
+            6
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "S2",
+      "level": "L1",
+      "metrics": [
+        "GMV"
+      ],
+      "sql": "SELECT\n  order_date,\n  SUM(amount) AS gmv,\n  COUNT(DISTINCT user_id) AS paying_users\nFROM orders\nWHERE order_date = '2026-06-01'\n  AND status = 'success'\nGROUP BY order_date\nORDER BY order_date;",
+      "rows": [
+        [
+          [
+            "2026-06-01",
+            30.0,
+            1
+          ]
+        ],
+        [
+          [
+            "2026-06-01",
+            47.0,
+            3
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "S3",
+      "level": "L1",
+      "metrics": [
+        "paying_users"
+      ],
+      "sql": "SELECT\n  order_date,\n  SUM(amount) AS gmv,\n  COUNT(DISTINCT user_id) AS paying_users\nFROM orders\nWHERE order_date = '2026-06-01'\n  AND status = 'success'\nGROUP BY order_date\nORDER BY order_date;",
+      "rows": [
+        [
+          [
+            "2026-06-01",
+            30.0,
+            1
+          ]
+        ],
+        [
+          [
+            "2026-06-01",
+            47.0,
+            3
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "权限对照",
+      "level": "L3",
+      "metrics": [
+        "DAU"
+      ],
+      "reason": "direct"
+    },
+    {
+      "id": "组合权限",
+      "level": "L2",
+      "metrics": [
+        "GMV"
+      ],
+      "reason": "derivation"
+    }
+  ],
+  "radar": [
+    {
+      "id": "R1",
+      "reject": true,
+      "reason": "noise:招聘",
+      "confidence": 0.95
+    },
+    {
+      "id": "R2",
+      "reject": true,
+      "reason": "noise:招聘",
+      "confidence": 0.95
+    },
+    {
+      "id": "R3",
+      "reject": false,
+      "category": "商业模式",
+      "score": 0.4180617997398389,
+      "confidence": 0.85
+    },
+    {
+      "id": "R4",
+      "reject": false,
+      "category": "社区活动",
+      "score": 0.4180617997398389,
+      "confidence": 0.85
+    },
+    {
+      "id": "R5",
+      "reject": true,
+      "reason": "noise:冠军",
+      "confidence": 0.95
+    },
+    {
+      "id": "R6",
+      "reject": true,
+      "reason": "noise:冠军",
+      "confidence": 0.95
+    }
+  ]
+}

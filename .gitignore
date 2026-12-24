@@ -1,0 +1,6 @@
+__pycache__/
+*.gguf
+.env*
+rerun/
+*.log
+.venv/

@@ -1,0 +1,12 @@
+SELECT COUNT(*) AS order_count, COALESCE(SUM(amt), 0) AS total_amount FROM o WHERE ok = 1;
+SELECT cal.d, COUNT(DISTINCT o.u) AS user_count FROM cal LEFT JOIN o ON o.d = cal.d AND o.ok = 1 GROUP BY cal.d ORDER BY cal.d;
+SELECT u FROM users WHERE NOT EXISTS (SELECT 1 FROM o WHERE o.u = users.u AND o.ok = 1);
+SELECT COALESCE(SUM(o.amt - COALESCE(r.refund_amount, 0)), 0) AS net_amount FROM o LEFT JOIN (SELECT i, SUM(v) AS refund_amount FROM r GROUP BY i) r ON r.i = o.i WHERE o.ok = 1;
+SELECT ch.c, COALESCE(SUM(o.amt), 0) AS total_amount FROM ch LEFT JOIN users ON users.c = ch.c LEFT JOIN o ON o.u = users.u AND o.ok = 1 GROUP BY ch.c ORDER BY ch.c;
+WITH ranked AS (SELECT m, i, ROW_NUMBER() OVER (PARTITION BY m ORDER BY amt DESC, i ASC) AS rn FROM o WHERE ok = 1) SELECT m, i FROM ranked WHERE rn = 1;
+WITH first_orders AS (SELECT u, MIN(d) AS first_day FROM o WHERE ok = 1 GROUP BY u), next_day_orders AS (SELECT DISTINCT f.u FROM first_orders f JOIN o ON o.u = f.u AND o.d = f.first_day + 1 AND o.ok = 1) SELECT COUNT(*) AS user_count FROM next_day_orders;
+SELECT COALESCE(SUM(amt), 0) AS total_amount FROM o WHERE ok = 1 AND EXISTS (SELECT 1 FROM item WHERE item.i = o.i AND item.color = 'red');
+SELECT cal.d, SUM(COALESCE(daily.daily_amount, 0)) OVER (ORDER BY cal.d ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS cumulative_amount FROM cal LEFT JOIN (SELECT d, SUM(amt) AS daily_amount FROM o WHERE ok = 1 GROUP BY d) daily ON daily.d = cal.d ORDER BY cal.d;
+WITH shop_totals AS (SELECT m, z, SUM(amt) AS total_amount FROM o JOIN shop USING (m) WHERE ok = 1 GROUP BY m, z), ranked AS (SELECT m, z, total_amount, MAX(total_amount) OVER (PARTITION BY z) AS max_amount FROM shop_totals) SELECT z, m FROM ranked WHERE total_amount = max_amount ORDER BY z, m;
+SELECT DISTINCT v.u FROM viewlog v WHERE EXISTS (SELECT 1 FROM o WHERE o.u = v.u AND o.ok = 1 AND o.d > v.d) ORDER BY v.u;
+SELECT cal.d, COUNT(first_orders.u) AS first_purchase_count FROM cal LEFT JOIN (SELECT u, MIN(d) AS first_day FROM o WHERE ok = 1 GROUP BY u) first_orders ON first_orders.first_day = cal.d GROUP BY cal.d ORDER BY cal.d;

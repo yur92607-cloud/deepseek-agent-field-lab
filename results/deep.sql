@@ -1,0 +1,12 @@
+SELECT COUNT(*), COALESCE(SUM(amt),0) FROM o WHERE ok=1;
+SELECT cal.d, COUNT(DISTINCT o.u) FROM cal LEFT JOIN o ON o.d=cal.d AND o.ok=1 GROUP BY cal.d ORDER BY cal.d;
+SELECT users.u FROM users WHERE NOT EXISTS (SELECT 1 FROM o WHERE o.u=users.u AND o.ok=1);
+SELECT COALESCE(SUM(o.amt - COALESCE(rr.s,0)),0) FROM o LEFT JOIN (SELECT i, SUM(v) AS s FROM r GROUP BY i) rr ON rr.i=o.i WHERE o.ok=1;
+SELECT ch.c, COALESCE(SUM(o.amt),0) FROM ch LEFT JOIN users ON users.c=ch.c LEFT JOIN o ON o.u=users.u AND o.ok=1 GROUP BY ch.c;
+SELECT m, i FROM (SELECT o.m, o.i, ROW_NUMBER() OVER (PARTITION BY o.m ORDER BY o.amt DESC, o.i ASC) AS rn FROM o WHERE o.ok=1) WHERE rn=1;
+SELECT COUNT(*) FROM (SELECT u, MIN(d) AS first_d FROM o WHERE ok=1 GROUP BY u) t WHERE EXISTS (SELECT 1 FROM o o2 WHERE o2.u=t.u AND o2.ok=1 AND o2.d=t.first_d+1);
+SELECT COALESCE(SUM(o.amt),0) FROM o WHERE o.ok=1 AND EXISTS (SELECT 1 FROM item WHERE item.i=o.i AND item.color='red');
+SELECT c.d, SUM(COALESCE(s.amt,0)) OVER (ORDER BY c.d) AS cum FROM cal c LEFT JOIN (SELECT d, SUM(amt) AS amt FROM o WHERE ok=1 GROUP BY d) s ON s.d=c.d ORDER BY c.d;
+SELECT z, m FROM (SELECT z, m, total, RANK() OVER (PARTITION BY z ORDER BY total DESC) AS rk FROM (SELECT sh.z AS z, o.m AS m, SUM(o.amt) AS total FROM o JOIN shop sh ON sh.m=o.m WHERE o.ok=1 GROUP BY sh.z, o.m)) WHERE rk=1;
+SELECT DISTINCT v.u FROM viewlog v WHERE EXISTS (SELECT 1 FROM o WHERE o.u=v.u AND o.ok=1 AND o.d > v.d);
+SELECT c.d, COUNT(t.u) FROM cal c LEFT JOIN (SELECT u, MIN(d) AS first_d FROM o WHERE ok=1 GROUP BY u) t ON t.first_d=c.d GROUP BY c.d ORDER BY c.d;

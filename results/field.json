@@ -1,0 +1,150 @@
+{
+  "normal": {
+    "Blind": [
+      4759,
+      "A B C B E E D A B C B B C D A C E C B D C E A B C E D A B C A C"
+    ],
+    "Shop": [
+      1240,
+      "EBDCBDADABCBBEDCDEABBCDBEDACCEDCEB"
+    ],
+    "Gate": [
+      645,
+      "DBBADCABACBA"
+    ],
+    "Plan": [
+      777,
+      "ABBBBBABBBABAAABBABABABAB"
+    ],
+    "Check": [
+      837,
+      "YNNYNNYNYYYNYNYNYNYYYNYN"
+    ],
+    "Radar": [
+      1343,
+      "M2 M2 D0 M2 U0 T2 N0 T2 M2 U0 M2 T2 N0 U0 D0 U0 M1 N0 U0 N0 U0 N0 T1 D0 T2 D0 T1 U0 U0 N0 U0 T1 N0 U0 T1 D0 T2 T2 U0"
+    ],
+    "SQL": [
+      3169,
+      73606929
+    ],
+    "BlindID": [
+      1270,
+      "1A 2C 3C 4B 5E 6E 7D 8A 9B 10C 11D 12B 13C 14D 15A 16C 17E 18C 19D 20B 21C 22E 23A 24B 25D 26E 27D 28A 29C 30C 31A 32E"
+    ],
+    "ShopID": [
+      1455,
+      "1A 2D 3C 4B 5E 6E 7D 8A 9B 10C 11D 12B 13B 14D 15A 16C 17E 18D 19D 20B 21C 22E 23A 24D 25D 26E 27D 28A 29B 30C 31A 32E"
+    ],
+    "GateID": [
+      879,
+      "1A 2A 3A 4C 5D 6C 7A 8D 9B 10D 11A 12B"
+    ],
+    "PlanID": [
+      831,
+      "1B 2A 3B 4A 5B 6A 7B 8A 9B 10B 11A 12A 13A 14A 15B 16B 17A 18B 19A 20B 21A 22A 23B 24B"
+    ],
+    "CheckID": [
+      909,
+      "1N 2N 3Y 4Y 5N 6N 7Y 8N 9N 10N 11N 12N 13N 14Y 15N 16Y 17Y 18Y 19Y 20Y 21N 22N 23Y 24N"
+    ],
+    "RadarID": [
+      1366,
+      "1:N0 2:N0 3:D0 4:D0 5:U0 6:M1 7:N0 8:M2 9:D0 10:U0 11:D0 12:D0 13:N0 14:U0 15:D0 16:U0 17:M1 18:N0 19:U0 20:N0 21:U0 22:N0 23:M1 24:D0 25:M2 26:D0 27:M1 28:N0 29:U0 30:U0 31:N0 32:U0 33:M1 34:N0 35:U0 36:M1 37:D0 38:M2 39:M2 40:D0"
+    ]
+  },
+  "chat": {
+    "Blind": [
+      11219,
+      "ACCBEEDABCCBCDACEDDBCEABDEDACCAE"
+    ],
+    "Shop": [
+      5005,
+      "ADCBEEDAB CDBBDACEDDBCEABDABCDDE"
+    ],
+    "Gate": [
+      1014,
+      "ABACDBAADDA C"
+    ],
+    "Plan": [
+      2630,
+      "BABABABABBBBAABBABAABA BB"
+    ],
+    "Check": [
+      5711,
+      "NNYYNNYNNNYYNYNYYYYYNYYN"
+    ],
+    "SQL": [
+      5903,
+      170637036
+    ],
+    "Radar": [
+      47060,
+      "N0 N0 D0 D0 U0 T2 N0 T2 D0 U0 D0 D0 N0 U0 D0 U0 M1 N0 U0 N0 U0 N0 M1 D0 M2 D0 M1 N0 U0 U0 N0 U0 T1 N0 U0 T1 D0 M2 T2 D0"
+    ],
+    "ShopID": [
+      2886,
+      "1A 2D 3C 4B 5E 6E 7D 8A 9B 10C 11D 12B 13B 14D 15A 16C 17E 18D 19D 20B 21C 22E 23A 24B 25D 26E 27D 28A 29B 30C 31D 32E"
+    ]
+  },
+  "qwen": {
+    "Blind": [
+      9388,
+      "ABBBEDABBCBCBBCBBEDABBCBEDABBCBBCBBC"
+    ],
+    "Blind_alt": [
+      null,
+      "ABBCBEBCCCBBCBBAEBBEBBBEABABBBABA"
+    ],
+    "Shop": [
+      15510,
+      "AEBBEEADABCBBCABEDDDBCEDEDDABBCBEB"
+    ],
+    "Gate": [
+      3107,
+      "AAACDBACBADA"
+    ],
+    "Plan": [
+      3001,
+      "BABABBAABABBAABBAABBAABA"
+    ],
+    "Check": [
+      3097,
+      "YYYYNNYYYYYYYYYYNYNYYN"
+    ]
+  },
+  "deep": {
+    "Blind": [
+      12899,
+      "ACCB EEDABCCBCDACECDBCEABCEDACCAE"
+    ],
+    "Shop": [
+      12704,
+      "ADCBEEDABCDBBDACEDDBCEADDEDABCAE"
+    ],
+    "SQL": [
+      47089,
+      90502765
+    ],
+    "Gate": [
+      6845,
+      "BAACDCADBDAC"
+    ],
+    "Plan": [
+      8930,
+      "BABABABABBABAABBABABAABB"
+    ],
+    "Check": [
+      12702,
+      "NNYYNNYNNNYYNYNYYYYYNYYN"
+    ],
+    "Radar": [
+      29376,
+      "N0 N0 D0 D0 U0 T2 N0 T2 D0 U0 D0 D0 N0 U0 D0 U0 M1 N0 U0 N0 U0 N0 M1 D0 M2 D0 M1 N0 U0 U0 N0 U0 T1 N0 U0 T1 D0 M2 T2 D0"
+    ],
+    "ShopID": [
+      10661,
+      "1A 2D 3C 4B 5E 6E 7D 8A 9B 10C 11D 12B 13B 14D 15A 16C 17E 18D 19D 20B 21C 22E 23A 24D 25D 26E 27D 28A 29B 30C 31A 32E"
+    ]
+  }
+}

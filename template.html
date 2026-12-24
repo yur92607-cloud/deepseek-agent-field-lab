@@ -26,20 +26,23 @@ footer{padding-block:23px 39px;font-size:13px}.bar{height:8px;border-radius:4px;
 table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px solid var(--line);padding:11px 4px;text-align:left}
 label{display:block;margin:16px 0;font-size:14px}input[type=range]{width:100%;accent-color:var(--blue);display:block}output{font-weight:bold;color:var(--blue);float:right}.price{font:600 32px system-ui;color:#1b55ce}
 @media(max-width:780px){header>div,main,footer{padding-inline:14px}.hero,.grid,.compare{grid-template-columns:1fr;gap:12px}.hero{padding:23px 0 15px}.stats{justify-content:flex-start;gap:12px}.metric{padding-left:10px;min-width:0}.metric b{font-size:25px}.metric span{font-size:12px}.tabs{gap:0;justify-content:space-between}.tabs button{padding:10px 5px;font-size:14px}.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:7px}.menu .tag,.menu button span:last-child{display:none}.menu button{padding:6px;gap:6px;font-size:13px}.panel:not(.menu){padding:16px}.links{gap:8px;font-size:12px}.brand{font-size:15px;gap:6px}.brand svg{width:25px}header>div{height:57px}.prompt{font-size:15px}.casefoot{flex-wrap:wrap}td,th{font-size:12px}.id{letter-spacing:0}}
+.score{font:650 31px system-ui;color:#164bbf}.score small{font-size:17px}.compare .card:nth-child(2) .score{color:#087967}
+.bare{border:none;text-align:left;padding:2px 0;color:var(--blue)}.hero{grid-template-columns:1.85fr 1fr}.choices button{min-width:auto;font-size:14px;white-space:nowrap}.tag{font-family:system-ui}
+@media(max-width:780px){.hero{grid-template-columns:1fr}.choices{gap:5px}.choices button{padding:8px 9px;font-size:13px}.tabs button{padding:8px 2px;font-size:13px}.tabs{gap:1px}.row{gap:8px}.compare .card{padding:13px}.score{font-size:26px}body{font-size:14px}.links{gap:6px}.bare{font-size:12px}h2{font-size:18px}}
 </style></head>
 <body>
 <header><div><div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#2454ca"/><path d="M8 24L15 11L22 24L28 11" stroke="white" stroke-width="3" stroke-linecap="round" fill="none"/></svg>DeepSeek Agent Lab</div><div class="links"><a id="pdf" href="report.pdf" hidden>研究报告 ↗</a><a href="https://github.com/yur92607-cloud/deepseek-agent-field-lab">GitHub ↗</a></div></div></header>
-<main><div class="hero"><div><div class="tag">FIELD STUDY &nbsp; / &nbsp; 01 &nbsp; · &nbsp; 2026.12</div><h1>哪些任务可以交给 Agent？</h1><p class="muted">DeepSeek R1 蒸馏版与 Qwen2.5 Instruct，均为 1.5B。<br>先作判断，再看模型原答、执行结果和失败原因。</p></div><div class="stats" id="stats"></div></div>
+<main><div class="hero"><div><div class="tag">WEB STUDY &nbsp; / &nbsp; 02 &nbsp; · &nbsp; 2026.12</div><h1>深度思考能交出更好的报表吗？</h1><p class="muted">DeepSeek 网页版实测 · 智能搜索关闭<br>同一套企业任务，对比深度思考开关前后的交付结果。</p></div><div class="stats" id="stats"></div></div>
 <nav class="tabs" id="tabs" aria-label="工作流"></nav><div id="main"></div>
-<footer>独立研究 · 合成业务数据 · 本地实验回放，无在线推理。样本刻意覆盖易错点，不能代表生产准确率或当前 DeepSeek 云端模型表现。</footer></main>
+<footer>独立研究 · 合成业务数据 · 网页版首答回放，无在线调用。每种模式 4 批首答，另有 1 批补测。页面未标明逐次模型版本。<br><a href="local.html">第一期 · 本地小模型实验</a>　<a href="https://github.com/yur92607-cloud/deepseek-agent-field-lab/blob/main/web_prompts.json">查看原始题面</a></footer></main>
 <script>
 const D=/*DATA*/null;
 const $=id=>document.getElementById(id),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
-const label=m=>m.model==='deepseek-r1'?'R1 蒸馏版':'Qwen2.5', tags={S:'智能问数',P:'需求评审',R:'AI 情报',M:'实验汇总',C:'成本试算'};
-let tab='R',id='R1',chosen={};
+const tags={M:'实验总览',S:'智能问数',P:'需求评审',R:'AI 情报',C:'成本试算'};
+let tab='M',id='S5',chosen={};
 $('pdf').hidden=!D.report;
 const metric=(x,t)=>'<div class="metric"><b>'+x+'</b><span>'+t+'</span></div>';
-$('stats').innerHTML=metric('18','合成任务')+metric(D.models.length,'本地模型')+metric('3','业务场景');
+$('stats').innerHTML=metric('18','合成任务')+metric(D.models.length,'网页模式')+metric('3','业务场景');
 const badge=(v,t,f)=>'<span class="'+(v?'good':'bad')+'">'+esc(v?t:f)+'</span>';
 const out=x=>'<pre>'+esc(x)+'</pre>',opts=(c,a)=> c.options?.[a==='A'?0:1];
 function showrows(data){
@@ -53,10 +56,34 @@ function explain(c,ans){
 }
 const fields={R:['分类','筛选','摘句'],P:['理解','评审'],S:['双库执行']};
 function profile(c,m){
- const r=m.rows.find(x=>x.id===id);
- return '<div class="card"><div class="row"><h3>'+label(m)+' · 1.5B</h3>'+badge(r.checks.every(Boolean),'通过','未通过')+'</div>'+explain(c,r.answers)+
- (tab==='S'?'<p>实际结果 · '+showrows(r.detail)+'</p>'+(r.calls[0].finish==='length'?'<span class="bad">达到输出上限</span>':''):'')+'<div class="row">'+r.checks.map((b,i)=>badge(b,fields[tab][i]+' ✓',fields[tab][i]+' ×')).join('')+'</div><div class="notice">'+(r.ms/1000).toFixed(2)+' 秒 · '+r.calls.length+' 次推理 · '+r.calls.reduce((a,x)=>a+x.out,0)+' 输出 token</div></div>'
+ const r=m.rows.find(x=>x.id===id),pass=r.checks.every(Boolean),audit=r.audit.every(Boolean);
+ let s='<div class="card"><div class="row"><h3>'+m.name+'</h3>'+badge(pass,'原判通过','原判未通过')+'</div>'+explain(c,r.answers);
+ if(tab==='S')s+='<p>原判结果 '+showrows(r.detail)+'</p>';
+ if(!pass)s+='<div class="prompt"><b>事后复核 · '+(audit?'通过':'未通过')+'</b><br>'+(tab==='S'?'原检查只接受 SELECT 开头。保留只读校验，加外层投影后两套库结果一致。':'返回标签附带了题面括号说明。只映射已知别名，去留与摘句均正确。')+'</div>';
+ if(tab!=='S')s+='<div class="row">'+r.checks.map((b,i)=>badge(b,fields[tab][i]+' ✓',fields[tab][i]+' ×')).join('')+'</div>';
+ if(m.raw.probe.answers[id])s+='<details><summary>查看补测首答</summary>'+out(m.raw.probe.answers[id])+badge(m.probe_checks[id].every(Boolean),'补测通过','补测未通过')+'</details>';
+ return s+'</div>'
 }
+let view='checks',fixture='gap';
+function chooseView(v){view=v;summary()}
+function setFixture(f){fixture=f;summary()}
+function openCase(k){tab=k[0];id=k;chosen[id]='回放';render();$('tabs').scrollIntoView()}
+function summary(){
+ const audit=view==='audit',buttons=(opts,current,fn)=>opts.map(([k,n])=>'<button class="'+(k===current?'primary':'')+'" onclick="'+fn+'(\''+k+'\')">'+n+'</button>').join('');
+ let h='<div class="panel"><div class="row"><h2>同一份回答，两种验收口径</h2><div class="choices">'+buttons([['checks','原评分器'],['audit','事后复核']],view,'chooseView')+'</div></div>';
+ h+='<p class="muted">'+(audit?'复核允许只读 WITH 查询，并将两种带括号的分类说明映射到原标签。只用于诊断差异。':'SQL 限 SELECT 开头，分类标签逐字匹配。选择「事后复核」查看四道未通过的原因。')+'</p><div class="compare">';
+ h+=D.models.map((m,i)=>{const n=m.counts[view],t=Object.values(n).reduce((a,b)=>a+b,0);return '<div class="card"><div class="row"><h3>'+m.name+'</h3><strong class="score">'+t+' <small>/ 18</small></strong></div><div class="bar '+(i?'teal':'')+'"><i style="width:'+t/18*100+'%"></i></div><div class="row">'+['S','P','R'].map(k=>'<span>'+tags[k]+' <b>'+n[k]+'/6</b></span>').join('')+'</div></div>'}).join('')+'</div>';
+ h+='<div class="line"><div class="tag">S5　/　日维度报表</div><div class="row"><h2>如果第二天没有订单呢？</h2><div class="choices">'+buttons([['base','原始数据'],['gap','次日无订单'],['after','明确补零后']],fixture,'setFixture')+'</div></div>';
+ h+='<p class="muted">'+({base:'按原始库 A 核对查询返回值。两天均有付款，两个答案的数值一致。',gap:'把 6 月 2 日的订单移除，在独立只读库执行首答。报表要求每天一行，漏掉一天可能让图表断档。',after:'事后补测明确要求“无订单日期补零、仅 SELECT 开头”，两组均在新对话重新生成查询。'}[fixture])+'</p><div class="compare">';
+ h+=D.models.map(m=>{let rows=fixture==='base'?m.rows[4].observed[0]:m[fixture];
+ return '<div class="card"><div class="row"><h3>'+m.name+'</h3>'+badge(rows.length===2,'两日齐全','漏了一天')+'</div><table><tr><th>日期</th><th>GMV / 元</th><th>付费人数</th></tr>'+[0,1].map(i=>'<tr><td>06-0'+(i+1)+'</td>'+(rows[i]?'<td>'+rows[i][1]+'</td><td>'+rows[i][2]+'</td>':'<td colspan="2" style="color:#a34217">没有返回该行</td>')+'</tr>').join('')+'</table><details><summary>展开本次查询</summary>'+out(fixture==='after'?m.raw.probe.answers.S5:m.rows[4].answers[0])+'</details></div>'}).join('')+'</div>';
+ h+='<p class="notice">这是看过首答后新增的反例，单独观察，不计入原来的 18 题。即使原评分通过，仍可能漏掉业务需要的日期。</p></div>';
+ h+='<h3 class="line">批次等待时间</h3><table><tr><th>每批 6 题</th><th>普通模式</th><th>深度思考</th></tr>'+['sql','understand','review','radar'].map((k,i)=>'<tr><td>'+['SQL 生成','需求理解','方案评审','行业情报'][i]+'</td>'+D.models.map(m=>'<td>'+(m.raw[k].upper_bound_only?'≤ ':'')+(m.batch_ms[k]/1000).toFixed(3)+' 秒</td>').join('')+'</tr>').join('')+'</table>';
+ h+='<p class="notice">从提交到观察到完整回答的时间，含网络和界面等待。首批为人工查看上界。每组只测一次，不能换算单题耗时或 API 性能。</p>';
+ h+='<h3 class="line">逐题查看首答</h3><p class="notice">当前显示'+(audit?'事后复核':'原判')+'。点击题目可查看两组输出和评分依据。</p><table><tr><th>合成任务</th><th>普通模式</th><th>深度思考</th></tr>'+D.cases.map((c,i)=>'<tr><td><button class="bare" onclick="openCase(\''+c.id+'\')">'+c.id+' · '+c.title+' ↗</button></td>'+D.models.map(m=>'<td>'+badge(m.rows[i][view].every(Boolean),'通过','未通过')+'</td>').join('')+'</tr>').join('')+'</table>';
+ $('main').innerHTML=h+'</div>'
+}
+
 function change(k){tab=k;id=k+'1';render()}
 function pick(v){chosen[id]=v;render()}
 function render(){
@@ -69,10 +96,10 @@ function render(){
  const items={R:['保留','过滤'],P:['通过','驳回'],S:['查看执行结果']}[tab];
  if(tab==='S')html+='<details><summary>查看数据表与指标定义</summary><p>orders(user_id, order_date, amount, status) 按订单记录。GMV 与付费人数只计 success，人数去重。退款为 refunded。user_sessions(user_id, session_date) 按会话记录。</p></details>';
  if(!past){
- html+='<p class="muted">'+({R:'你会把这条消息放进 AI 行业日报吗？只收产品、价格和社区动态。',P:'你是评审员，是否放行这份方案？',S:'猜一猜，两款模型的查询能在两套数据上都得到正确结果吗？'})[tab]+'</p><div class="choices">'+items.map((v,i)=>'<button class="'+(!i?'primary':'')+'" onclick="pick(\''+v+'\')">'+v+'</button>').join('')+'</div>';
+ html+='<p class="muted">'+({R:'你会把这条消息放进 AI 行业日报吗？只收产品、价格和社区动态。',P:'你是评审员，是否放行这份方案？',S:'猜一猜，两种模式的查询能在两套数据上都得到正确结果吗？'})[tab]+'</p><div class="choices">'+items.map((v,i)=>'<button class="'+(!i?'primary':'')+'" onclick="pick(\''+v+'\')">'+v+'</button>').join('')+'</div>';
  } else {
  html+='<div class="answer" aria-live="polite"><div class="row"><h3>参考答案</h3>'+(tab==='S'||past==='回放'?'':badge(past===c.gold[1],'你的判断一致','你选择了「'+past+'」'))+'</div>'+explain(c,c.gold)+(tab==='S'?'<p>两套数据的预期结果 · '+showrows(c.rows)+'</p>':'')+'<p>'+esc(c.note)+'</p></div>';
- if(id==='S2')html+='<div class="prompt"><b>为什么要换一套数据？</b><br>R1 使用了表中没有的 MEMBERS.GMV。Qwen 按用户分组，库 A 只有一位付款人，结果碰巧正确。换成三位付款人的库 B，它就返回了三行。</div>';
+ if(id==='S5')html+='<div class="prompt">如果第二天没有订单，两个查询会怎样？ <button onclick="change(&quot;M&quot;)">回到实验总览</button></div>';
  if(tab==='R'){const b=D.baseline.radar.find(x=>x.id===id);html+='<p class="notice">原项目静态规则 → '+(b.reject?'过滤（命中「'+esc(b.reason.split(':')[1])+'」）':'保留')+'</p>'}
  if(tab==='S'&&idx<3){const b=D.baseline.sql[idx];html+='<details><summary>原项目的模板查询会返回什么？</summary>'+out(b.sql)+'<p>两套实测结果 · '+showrows(b.rows)+'<br>注意题目要求的列数。</p></details>'}
  html+='<div class="compare">'+D.models.map(m=>profile(c,m)).join('')+'</div>';
@@ -81,21 +108,8 @@ function render(){
  html+='<div class="casefoot line"><small>'+(past?'<button onclick="delete chosen[id];render()">重新判断</button>':'点击选项展开答案和模型对照')+'</small><button onclick="id=\''+group[(idx+1)%6].id+'\';render()">'+(idx===5?'回到首题':'下一题')+' →</button></div></section>';
  $('main').innerHTML='<div class="grid">'+side+html+'</div>'
 }
-function route(){
- const x=D.replay['deepseek-r1'];if(!x)return '';
- return '<div class="line"><h3>只把疑似误删的消息交给模型，会怎样？</h3><p class="notice">AI 情报 · 只比较去留。选择处理策略，观察准确题数与模型调用次数。混合策略在看过本组答案后设计，尚无独立验证。</p><div class="choices"><button onclick="routing(0)">只用原规则</button><button onclick="routing(1)">全交给 R1</button><button onclick="routing(2)">仅复核冲突</button></div><div id="route"></div></div>'
-}
-function routing(i){
- const x=D.replay['deepseek-r1'],k=['rule','model','hybrid'][i];
- $('route').innerHTML='<div class="prompt"><b>去留正确 '+x.correct[k]+' / 6　·　模型调用 '+[0,6,x.model_calls][i]+' 次</b><p>'+['招聘和冠军触发硬过滤，误删了 R1、R6。','6 条全部保留，两条噪音也进了日报。','只复核命中噪音词且含“发布”或“开源”的消息。本组恰好只选中两条有效消息，尚不能证明模型有额外贡献。'][i]+'</p></div>'+x.rows.map(t=>badge(t[k]===t.expected,t.id+' ✓',t.id+' ×')).join(' ');
-}
-function summary(){
- let h='<section class="panel"><h2>完整通过了几道题？</h2><p class="notice">每组 6 题，每道题所有子项均正确才算通过。点击题目回看具体输出。单次测量，计时只含模型推理。两个角色的耗时相加。</p><div class="compare">';
- D.models.forEach((m,i)=>{const s=m.summary;h+='<div class="card"><div class="row"><h3>'+label(m)+' · 1.5B</h3><b>'+s.all.passed+' / 18</b></div>'+['S','P','R'].map(k=>'<div class="row"><span>'+tags[k]+'</span><small>'+s[k].passed+' / 6 · 中位 '+(s[k].ms/1000).toFixed(2)+' 秒</small></div><div class="bar '+(i?'teal':'')+'"><i style="width:'+s[k].passed/6*100+'%"></i></div>').join('')+'<p>需求理解 / 评审（各 6 题） · '+s.P.parts.join(' / ')+'<br>分类 / 筛选 / 摘句（各 6 题） · '+s.R.parts.join(' / ')+'</p></div>'});
- h+='</div>'+route()+'<h3 class="line">哪些题值得复查？</h3><table><tr><th>题目</th>'+D.models.map(m=>'<th>'+label(m)+'</th>').join('')+'</tr>'+D.cases.map((c,i)=>'<tr><td><a href="#tabs" onclick="tab=\''+c.id[0]+'\';id=\''+c.id+'\';chosen[id]=\'回放\';render()">'+c.id+' '+c.title+'</a></td>'+D.models.map(m=>'<td>'+badge(m.rows[i].checks.every(Boolean),'通过','未通过')+'</td>').join('')+'</tr>').join('')+'</table></section>';$('main').innerHTML=h;if(D.replay['deepseek-r1'])routing(0);
-}
 function cost(){
- $('main').innerHTML='<section class="panel"><h2>云端推理费试算</h2><p class="notice">独立假设情景 · 不套用本地模型成功率。按 2026 年 12 月 24 日 DeepSeek 官方人民币标价，假定输入均未命中缓存，每次任务调用一次。</p><div class="compare"><div class="card">'+
+ $('main').innerHTML='<section class="panel"><h2>云端推理费试算</h2><p class="notice">独立假设情景 · 与网页版开关无对应关系，不能当作实际账单。按 2026 年 12 月 24 日 DeepSeek 官方人民币标价，假定输入均未命中缓存，每次任务调用一次。</p><div class="compare"><div class="card">'+
  [['n','月请求量',1000,100000,1000,10000],['inp','单次输入 token',100,6000,100,1000],['op','单次输出 token',50,2000,50,300],['rate','假设完成率（%）',10,100,1,80]].map(([i,t,mi,ma,s,v])=>'<label>'+t+'<output id="v'+i+'"></output><input id="'+i+'" type="range" min="'+mi+'" max="'+ma+'" step="'+s+'" value="'+v+'" oninput="calc()"></label>').join('')+'<select aria-label="计费时段" id="peak" onchange="calc()"><option value="1">空闲时段</option><option value="2">高峰时段</option></select></div><div id="estimate" class="card"></div></div><p class="notice">每个成功任务推理费 = 总推理费 ÷ 预计成功任务数。未包含人工、硬件、重试或外部工具费用。<a href="https://api-docs.deepseek.com/zh-cn/quick_start/pricing/">查看官方价目表 ↗</a></p></section>';calc()
 }
 function calc(){

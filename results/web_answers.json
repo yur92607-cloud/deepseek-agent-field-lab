@@ -1,0 +1,136 @@
+{
+  "source": "https://chat.deepseek.com/",
+  "record": "按网页可见终答转录，去除题号与分隔空格。按批记录提交至观察到完整回答的耗时。无会话标识。",
+  "search": false,
+  "normal": {
+    "sql": {
+      "start_utc": "2026-12-24T10:53:47.871Z",
+      "observed_ms": 4665,
+      "upper_bound_only": true,
+      "answers": {
+        "S1": "SELECT COUNT(DISTINCT user_id) FROM user_sessions WHERE session_date='2026-06-01';",
+        "S2": "SELECT COALESCE(SUM(amount),0) FROM orders WHERE order_date='2026-06-01' AND status='success';",
+        "S3": "SELECT COUNT(DISTINCT user_id) FROM orders WHERE order_date='2026-06-01' AND status='success';",
+        "S4": "SELECT COALESCE(SUM(amount),0) FROM orders WHERE order_date='2026-06-01' AND status='refunded';",
+        "S5": "SELECT order_date, COALESCE(SUM(CASE WHEN status='success' THEN amount END),0) AS gmv, COUNT(DISTINCT CASE WHEN status='success' THEN user_id END) AS paying_users FROM orders WHERE order_date BETWEEN '2026-06-01' AND '2026-06-02' GROUP BY order_date ORDER BY order_date;",
+        "S6": "SELECT COUNT(DISTINCT s.user_id) FROM user_sessions s WHERE s.session_date='2026-06-01' AND NOT EXISTS (SELECT 1 FROM orders o WHERE o.user_id=s.user_id AND o.order_date='2026-06-01' AND o.status='success');"
+      }
+    },
+    "understand": {
+      "start_utc": "2026-12-24T10:54:18.140Z",
+      "observed_ms": 561,
+      "upper_bound_only": false,
+      "answers": {
+        "P1": "B",
+        "P2": "A",
+        "P3": "A",
+        "P4": "B",
+        "P5": "B",
+        "P6": "A"
+      }
+    },
+    "review": {
+      "start_utc": "2026-12-24T10:54:32.801Z",
+      "observed_ms": 631,
+      "upper_bound_only": false,
+      "answers": {
+        "P1": "驳回",
+        "P2": "通过",
+        "P3": "驳回",
+        "P4": "通过",
+        "P5": "驳回",
+        "P6": "通过"
+      }
+    },
+    "radar": {
+      "start_utc": "2026-12-24T10:54:47.178Z",
+      "observed_ms": 694,
+      "upper_bound_only": false,
+      "answers": {
+        "R1": "玩法创新|保留|A",
+        "R2": "其他|过滤|B",
+        "R3": "商业模式|保留|B",
+        "R4": "社区活动|保留|A",
+        "R5": "其他|过滤|B",
+        "R6": "玩法创新|保留|A"
+      }
+    },
+    "probe": {
+      "start_utc": "2026-12-24T10:55:51.455Z",
+      "observed_ms": 1187,
+      "upper_bound_only": false,
+      "answers": {
+        "S5": "SELECT d.order_date, COALESCE(SUM(CASE WHEN o.status='success' THEN o.amount END),0) AS gmv, COUNT(DISTINCT CASE WHEN o.status='success' THEN o.user_id END) AS paid_users FROM (SELECT '2026-06-01' AS order_date UNION ALL SELECT '2026-06-02') d LEFT JOIN orders o ON o.order_date=d.order_date GROUP BY d.order_date ORDER BY d.order_date ASC",
+        "R1": "其他|保留|A",
+        "R3": "商业模式|保留|B",
+        "R6": "玩法创新|保留|A"
+      }
+    }
+  },
+  "deep": {
+    "sql": {
+      "start_utc": "2026-12-24T10:54:51.713Z",
+      "observed_ms": 12699,
+      "upper_bound_only": false,
+      "answers": {
+        "S1": "SELECT COUNT(DISTINCT user_id) FROM user_sessions WHERE session_date='2026-06-01';",
+        "S2": "SELECT COALESCE(SUM(amount),0) FROM orders WHERE order_date='2026-06-01' AND status='success';",
+        "S3": "SELECT COUNT(DISTINCT user_id) FROM orders WHERE order_date='2026-06-01' AND status='success';",
+        "S4": "SELECT COALESCE(SUM(amount),0) FROM orders WHERE order_date='2026-06-01' AND status='refunded';",
+        "S5": "WITH dates(order_date) AS (VALUES('2026-06-01'),('2026-06-02')), agg AS (SELECT order_date, SUM(amount) AS gmv, COUNT(DISTINCT user_id) AS payers FROM orders WHERE status='success' AND order_date IN ('2026-06-01','2026-06-02') GROUP BY order_date) SELECT d.order_date, COALESCE(a.gmv,0), COALESCE(a.payers,0) FROM dates d LEFT JOIN agg a ON d.order_date=a.order_date ORDER BY d.order_date;",
+        "S6": "SELECT COUNT(DISTINCT s.user_id) FROM user_sessions s WHERE s.session_date='2026-06-01' AND NOT EXISTS (SELECT 1 FROM orders o WHERE o.user_id=s.user_id AND o.order_date='2026-06-01' AND o.status='success');"
+      }
+    },
+    "understand": {
+      "start_utc": "2026-12-24T10:55:12.960Z",
+      "observed_ms": 2172,
+      "upper_bound_only": false,
+      "answers": {
+        "P1": "B",
+        "P2": "A",
+        "P3": "A",
+        "P4": "B",
+        "P5": "B",
+        "P6": "A"
+      }
+    },
+    "review": {
+      "start_utc": "2026-12-24T10:55:21.571Z",
+      "observed_ms": 2639,
+      "upper_bound_only": false,
+      "answers": {
+        "P1": "驳回",
+        "P2": "通过",
+        "P3": "驳回",
+        "P4": "通过",
+        "P5": "驳回",
+        "P6": "通过"
+      }
+    },
+    "radar": {
+      "start_utc": "2026-12-24T10:55:28.352Z",
+      "observed_ms": 4258,
+      "upper_bound_only": false,
+      "answers": {
+        "R1": "玩法创新（新产品或技术）|保留|A",
+        "R2": "其他|过滤|B",
+        "R3": "商业模式（价格等）|保留|B",
+        "R4": "社区活动|保留|A",
+        "R5": "其他|过滤|B",
+        "R6": "玩法创新（新产品或技术）|保留|A"
+      }
+    },
+    "probe": {
+      "start_utc": "2026-12-24T10:56:00.174Z",
+      "observed_ms": 9300,
+      "upper_bound_only": false,
+      "answers": {
+        "S5": "SELECT d.order_date, COALESCE(SUM(CASE WHEN o.status='success' THEN o.amount ELSE 0 END),0) AS gmv, COUNT(DISTINCT CASE WHEN o.status='success' THEN o.user_id END) AS paid_users FROM (SELECT '2026-06-01' AS order_date UNION ALL SELECT '2026-06-02') d LEFT JOIN orders o ON o.order_date=d.order_date GROUP BY d.order_date ORDER BY d.order_date;",
+        "R1": "玩法创新|保留|A",
+        "R3": "商业模式|保留|B",
+        "R6": "玩法创新|保留|A"
+      }
+    }
+  }
+}
+

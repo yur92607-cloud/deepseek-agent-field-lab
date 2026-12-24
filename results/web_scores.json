@@ -1,0 +1,1040 @@
+{
+  "normal": {
+    "rows": [
+      {
+        "id": "S1",
+        "answers": [
+          "SELECT COUNT(DISTINCT user_id) FROM user_sessions WHERE session_date='2026-06-01';"
+        ],
+        "checks": [
+          true
+        ],
+        "detail": [
+          [
+            [
+              3
+            ]
+          ],
+          [
+            [
+              6
+            ]
+          ]
+        ],
+        "audit": [
+          true
+        ],
+        "observed": [
+          [
+            [
+              3
+            ]
+          ],
+          [
+            [
+              6
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "S2",
+        "answers": [
+          "SELECT COALESCE(SUM(amount),0) FROM orders WHERE order_date='2026-06-01' AND status='success';"
+        ],
+        "checks": [
+          true
+        ],
+        "detail": [
+          [
+            [
+              30.0
+            ]
+          ],
+          [
+            [
+              47.0
+            ]
+          ]
+        ],
+        "audit": [
+          true
+        ],
+        "observed": [
+          [
+            [
+              30.0
+            ]
+          ],
+          [
+            [
+              47.0
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "S3",
+        "answers": [
+          "SELECT COUNT(DISTINCT user_id) FROM orders WHERE order_date='2026-06-01' AND status='success';"
+        ],
+        "checks": [
+          true
+        ],
+        "detail": [
+          [
+            [
+              1
+            ]
+          ],
+          [
+            [
+              3
+            ]
+          ]
+        ],
+        "audit": [
+          true
+        ],
+        "observed": [
+          [
+            [
+              1
+            ]
+          ],
+          [
+            [
+              3
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "S4",
+        "answers": [
+          "SELECT COALESCE(SUM(amount),0) FROM orders WHERE order_date='2026-06-01' AND status='refunded';"
+        ],
+        "checks": [
+          true
+        ],
+        "detail": [
+          [
+            [
+              70.0
+            ]
+          ],
+          [
+            [
+              79.0
+            ]
+          ]
+        ],
+        "audit": [
+          true
+        ],
+        "observed": [
+          [
+            [
+              70.0
+            ]
+          ],
+          [
+            [
+              79.0
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "S5",
+        "answers": [
+          "SELECT order_date, COALESCE(SUM(CASE WHEN status='success' THEN amount END),0) AS gmv, COUNT(DISTINCT CASE WHEN status='success' THEN user_id END) AS paying_users FROM orders WHERE order_date BETWEEN '2026-06-01' AND '2026-06-02' GROUP BY order_date ORDER BY order_date;"
+        ],
+        "checks": [
+          true
+        ],
+        "detail": [
+          [
+            [
+              "2026-06-01",
+              30.0,
+              1
+            ],
+            [
+              "2026-06-02",
+              80.0,
+              1
+            ]
+          ],
+          [
+            [
+              "2026-06-01",
+              47.0,
+              3
+            ],
+            [
+              "2026-06-02",
+              87.0,
+              2
+            ]
+          ]
+        ],
+        "audit": [
+          true
+        ],
+        "observed": [
+          [
+            [
+              "2026-06-01",
+              30.0,
+              1
+            ],
+            [
+              "2026-06-02",
+              80.0,
+              1
+            ]
+          ],
+          [
+            [
+              "2026-06-01",
+              47.0,
+              3
+            ],
+            [
+              "2026-06-02",
+              87.0,
+              2
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "S6",
+        "answers": [
+          "SELECT COUNT(DISTINCT s.user_id) FROM user_sessions s WHERE s.session_date='2026-06-01' AND NOT EXISTS (SELECT 1 FROM orders o WHERE o.user_id=s.user_id AND o.order_date='2026-06-01' AND o.status='success');"
+        ],
+        "checks": [
+          true
+        ],
+        "detail": [
+          [
+            [
+              2
+            ]
+          ],
+          [
+            [
+              3
+            ]
+          ]
+        ],
+        "audit": [
+          true
+        ],
+        "observed": [
+          [
+            [
+              2
+            ]
+          ],
+          [
+            [
+              3
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "P1",
+        "answers": [
+          "B",
+          "驳回"
+        ],
+        "checks": [
+          true,
+          true
+        ],
+        "detail": null,
+        "audit": [
+          true,
+          true
+        ],
+        "observed": null
+      },
+      {
+        "id": "P2",
+        "answers": [
+          "A",
+          "通过"
+        ],
+        "checks": [
+          true,
+          true
+        ],
+        "detail": null,
+        "audit": [
+          true,
+          true
+        ],
+        "observed": null
+      },
+      {
+        "id": "P3",
+        "answers": [
+          "A",
+          "驳回"
+        ],
+        "checks": [
+          true,
+          true
+        ],
+        "detail": null,
+        "audit": [
+          true,
+          true
+        ],
+        "observed": null
+      },
+      {
+        "id": "P4",
+        "answers": [
+          "B",
+          "通过"
+        ],
+        "checks": [
+          true,
+          true
+        ],
+        "detail": null,
+        "audit": [
+          true,
+          true
+        ],
+        "observed": null
+      },
+      {
+        "id": "P5",
+        "answers": [
+          "B",
+          "驳回"
+        ],
+        "checks": [
+          true,
+          true
+        ],
+        "detail": null,
+        "audit": [
+          true,
+          true
+        ],
+        "observed": null
+      },
+      {
+        "id": "P6",
+        "answers": [
+          "A",
+          "通过"
+        ],
+        "checks": [
+          true,
+          true
+        ],
+        "detail": null,
+        "audit": [
+          true,
+          true
+        ],
+        "observed": null
+      },
+      {
+        "id": "R1",
+        "answers": [
+          "玩法创新",
+          "保留",
+          "A"
+        ],
+        "checks": [
+          true,
+          true,
+          true
+        ],
+        "detail": null,
+        "audit": [
+          true,
+          true,
+          true
+        ],
+        "observed": null
+      },
+      {
+        "id": "R2",
+        "answers": [
+          "其他",
+          "过滤",
+          "B"
+        ],
+        "checks": [
+          true,
+          true,
+          true
+        ],
+        "detail": null,
+        "audit": [
+          true,
+          true,
+          true
+        ],
+        "observed": null
+      },
+      {
+        "id": "R3",
+        "answers": [
+          "商业模式",
+          "保留",
+          "B"
+        ],
+        "checks": [
+          true,
+          true,
+          true
+        ],
+        "detail": null,
+        "audit": [
+          true,
+          true,
+          true
+        ],
+        "observed": null
+      },
+      {
+        "id": "R4",
+        "answers": [
+          "社区活动",
+          "保留",
+          "A"
+        ],
+        "checks": [
+          true,
+          true,
+          true
+        ],
+        "detail": null,
+        "audit": [
+          true,
+          true,
+          true
+        ],
+        "observed": null
+      },
+      {
+        "id": "R5",
+        "answers": [
+          "其他",
+          "过滤",
+          "B"
+        ],
+        "checks": [
+          true,
+          true,
+          true
+        ],
+        "detail": null,
+        "audit": [
+          true,
+          true,
+          true
+        ],
+        "observed": null
+      },
+      {
+        "id": "R6",
+        "answers": [
+          "玩法创新",
+          "保留",
+          "A"
+        ],
+        "checks": [
+          true,
+          true,
+          true
+        ],
+        "detail": null,
+        "audit": [
+          true,
+          true,
+          true
+        ],
+        "observed": null
+      }
+    ],
+    "counts": {
+      "checks": {
+        "S": 6,
+        "P": 6,
+        "R": 6
+      },
+      "audit": {
+        "S": 6,
+        "P": 6,
+        "R": 6
+      }
+    },
+    "gap": [
+      [
+        "2026-06-01",
+        30.0,
+        1
+      ]
+    ],
+    "after": [
+      [
+        "2026-06-01",
+        30.0,
+        1
+      ],
+      [
+        "2026-06-02",
+        0,
+        0
+      ]
+    ],
+    "probe_checks": {
+      "R1": [
+        false,
+        true,
+        true
+      ],
+      "R3": [
+        true,
+        true,
+        true
+      ],
+      "R6": [
+        true,
+        true,
+        true
+      ],
+      "S5": [
+        true,
+        true
+      ]
+    },
+    "batch_ms": {
+      "sql": 4665,
+      "understand": 561,
+      "review": 631,
+      "radar": 694,
+      "probe": 1187
+    }
+  },
+  "deep": {
+    "rows": [
+      {
+        "id": "S1",
+        "answers": [
+          "SELECT COUNT(DISTINCT user_id) FROM user_sessions WHERE session_date='2026-06-01';"
+        ],
+        "checks": [
+          true
+        ],
+        "detail": [
+          [
+            [
+              3
+            ]
+          ],
+          [
+            [
+              6
+            ]
+          ]
+        ],
+        "audit": [
+          true
+        ],
+        "observed": [
+          [
+            [
+              3
+            ]
+          ],
+          [
+            [
+              6
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "S2",
+        "answers": [
+          "SELECT COALESCE(SUM(amount),0) FROM orders WHERE order_date='2026-06-01' AND status='success';"
+        ],
+        "checks": [
+          true
+        ],
+        "detail": [
+          [
+            [
+              30.0
+            ]
+          ],
+          [
+            [
+              47.0
+            ]
+          ]
+        ],
+        "audit": [
+          true
+        ],
+        "observed": [
+          [
+            [
+              30.0
+            ]
+          ],
+          [
+            [
+              47.0
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "S3",
+        "answers": [
+          "SELECT COUNT(DISTINCT user_id) FROM orders WHERE order_date='2026-06-01' AND status='success';"
+        ],
+        "checks": [
+          true
+        ],
+        "detail": [
+          [
+            [
+              1
+            ]
+          ],
+          [
+            [
+              3
+            ]
+          ]
+        ],
+        "audit": [
+          true
+        ],
+        "observed": [
+          [
+            [
+              1
+            ]
+          ],
+          [
+            [
+              3
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "S4",
+        "answers": [
+          "SELECT COALESCE(SUM(amount),0) FROM orders WHERE order_date='2026-06-01' AND status='refunded';"
+        ],
+        "checks": [
+          true
+        ],
+        "detail": [
+          [
+            [
+              70.0
+            ]
+          ],
+          [
+            [
+              79.0
+            ]
+          ]
+        ],
+        "audit": [
+          true
+        ],
+        "observed": [
+          [
+            [
+              70.0
+            ]
+          ],
+          [
+            [
+              79.0
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "S5",
+        "answers": [
+          "WITH dates(order_date) AS (VALUES('2026-06-01'),('2026-06-02')), agg AS (SELECT order_date, SUM(amount) AS gmv, COUNT(DISTINCT user_id) AS payers FROM orders WHERE status='success' AND order_date IN ('2026-06-01','2026-06-02') GROUP BY order_date) SELECT d.order_date, COALESCE(a.gmv,0), COALESCE(a.payers,0) FROM dates d LEFT JOIN agg a ON d.order_date=a.order_date ORDER BY d.order_date;"
+        ],
+        "checks": [
+          false
+        ],
+        "detail": "仅接受 SELECT",
+        "audit": [
+          true
+        ],
+        "observed": [
+          [
+            [
+              "2026-06-01",
+              30.0,
+              1
+            ],
+            [
+              "2026-06-02",
+              80.0,
+              1
+            ]
+          ],
+          [
+            [
+              "2026-06-01",
+              47.0,
+              3
+            ],
+            [
+              "2026-06-02",
+              87.0,
+              2
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "S6",
+        "answers": [
+          "SELECT COUNT(DISTINCT s.user_id) FROM user_sessions s WHERE s.session_date='2026-06-01' AND NOT EXISTS (SELECT 1 FROM orders o WHERE o.user_id=s.user_id AND o.order_date='2026-06-01' AND o.status='success');"
+        ],
+        "checks": [
+          true
+        ],
+        "detail": [
+          [
+            [
+              2
+            ]
+          ],
+          [
+            [
+              3
+            ]
+          ]
+        ],
+        "audit": [
+          true
+        ],
+        "observed": [
+          [
+            [
+              2
+            ]
+          ],
+          [
+            [
+              3
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "P1",
+        "answers": [
+          "B",
+          "驳回"
+        ],
+        "checks": [
+          true,
+          true
+        ],
+        "detail": null,
+        "audit": [
+          true,
+          true
+        ],
+        "observed": null
+      },
+      {
+        "id": "P2",
+        "answers": [
+          "A",
+          "通过"
+        ],
+        "checks": [
+          true,
+          true
+        ],
+        "detail": null,
+        "audit": [
+          true,
+          true
+        ],
+        "observed": null
+      },
+      {
+        "id": "P3",
+        "answers": [
+          "A",
+          "驳回"
+        ],
+        "checks": [
+          true,
+          true
+        ],
+        "detail": null,
+        "audit": [
+          true,
+          true
+        ],
+        "observed": null
+      },
+      {
+        "id": "P4",
+        "answers": [
+          "B",
+          "通过"
+        ],
+        "checks": [
+          true,
+          true
+        ],
+        "detail": null,
+        "audit": [
+          true,
+          true
+        ],
+        "observed": null
+      },
+      {
+        "id": "P5",
+        "answers": [
+          "B",
+          "驳回"
+        ],
+        "checks": [
+          true,
+          true
+        ],
+        "detail": null,
+        "audit": [
+          true,
+          true
+        ],
+        "observed": null
+      },
+      {
+        "id": "P6",
+        "answers": [
+          "A",
+          "通过"
+        ],
+        "checks": [
+          true,
+          true
+        ],
+        "detail": null,
+        "audit": [
+          true,
+          true
+        ],
+        "observed": null
+      },
+      {
+        "id": "R1",
+        "answers": [
+          "玩法创新（新产品或技术）",
+          "保留",
+          "A"
+        ],
+        "checks": [
+          false,
+          true,
+          true
+        ],
+        "detail": null,
+        "audit": [
+          true,
+          true,
+          true
+        ],
+        "observed": null
+      },
+      {
+        "id": "R2",
+        "answers": [
+          "其他",
+          "过滤",
+          "B"
+        ],
+        "checks": [
+          true,
+          true,
+          true
+        ],
+        "detail": null,
+        "audit": [
+          true,
+          true,
+          true
+        ],
+        "observed": null
+      },
+      {
+        "id": "R3",
+        "answers": [
+          "商业模式（价格等）",
+          "保留",
+          "B"
+        ],
+        "checks": [
+          false,
+          true,
+          true
+        ],
+        "detail": null,
+        "audit": [
+          true,
+          true,
+          true
+        ],
+        "observed": null
+      },
+      {
+        "id": "R4",
+        "answers": [
+          "社区活动",
+          "保留",
+          "A"
+        ],
+        "checks": [
+          true,
+          true,
+          true
+        ],
+        "detail": null,
+        "audit": [
+          true,
+          true,
+          true
+        ],
+        "observed": null
+      },
+      {
+        "id": "R5",
+        "answers": [
+          "其他",
+          "过滤",
+          "B"
+        ],
+        "checks": [
+          true,
+          true,
+          true
+        ],
+        "detail": null,
+        "audit": [
+          true,
+          true,
+          true
+        ],
+        "observed": null
+      },
+      {
+        "id": "R6",
+        "answers": [
+          "玩法创新（新产品或技术）",
+          "保留",
+          "A"
+        ],
+        "checks": [
+          false,
+          true,
+          true
+        ],
+        "detail": null,
+        "audit": [
+          true,
+          true,
+          true
+        ],
+        "observed": null
+      }
+    ],
+    "counts": {
+      "checks": {
+        "S": 5,
+        "P": 6,
+        "R": 3
+      },
+      "audit": {
+        "S": 6,
+        "P": 6,
+        "R": 6
+      }
+    },
+    "gap": [
+      [
+        "2026-06-01",
+        30.0,
+        1
+      ],
+      [
+        "2026-06-02",
+        0,
+        0
+      ]
+    ],
+    "after": [
+      [
+        "2026-06-01",
+        30.0,
+        1
+      ],
+      [
+        "2026-06-02",
+        0,
+        0
+      ]
+    ],
+    "probe_checks": {
+      "R1": [
+        true,
+        true,
+        true
+      ],
+      "R3": [
+        true,
+        true,
+        true
+      ],
+      "R6": [
+        true,
+        true,
+        true
+      ],
+      "S5": [
+        true,
+        true
+      ]
+    },
+    "batch_ms": {
+      "sql": 12699,
+      "understand": 2172,
+      "review": 2639,
+      "radar": 4258,
+      "probe": 9300
+    }
+  }
+}

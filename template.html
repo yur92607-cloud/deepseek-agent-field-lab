@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeepSeek Agent Lab · 业务任务回放</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f9;color:#122640;font:15px/1.7 "Microsoft YaHei",system-ui,sans-serif;--blue:#2454ca;--line:#dce4ed;--muted:#516781}
+header{background:#fff;border-bottom:1px solid var(--line)}header>div,main,footer{max-width:1152px;margin:auto;padding:0 24px}
+header>div,.row,.tabs,.pill,.metrics,.brand,.links{display:flex;align-items:center;gap:12px}.row,header>div{justify-content:space-between}.row,.links,.tabs{flex-wrap:wrap}
+header>div{height:69px}.brand{font:bold 17px system-ui;letter-spacing:-.45px}.brand svg{width:34px}a{color:var(--blue);text-decoration:none;font-weight:600}a:hover{text-decoration:underline}
+.links{gap:20px;font-size:14px}.hero{padding:40px 0 26px;display:grid;grid-template-columns:1.4fr 1fr;gap:25px;align-items:center}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(27px,3.1vw,39px);line-height:1.35;letter-spacing:-1px;margin:9px 0 12px}h2{font-size:21px;line-height:1.55}h3{font-size:16px}small,.muted,footer{color:var(--muted)}.tag,.id{font:bold 12px/1.5 Consolas,monospace;color:var(--blue);letter-spacing:1.1px}
+.stats{display:flex;gap:22px;justify-content:flex-end}.metric{min-width:105px;border-left:2px solid #b3c7f7;padding-left:16px}.metric b{display:block;font:600 32px system-ui;color:var(--blue)}.metric span{font-size:13px;color:var(--muted)}
+button,input,select{font:inherit}button,select{cursor:pointer;border:1px solid var(--line);background:white;color:#213957;border-radius:8px;padding:8px 15px}button:hover{border-color:#7e9feb;background:#f0f5ff}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #efac35}
+.tabs{gap:6px;border-bottom:1px solid #cdd9e8;margin:0 0 21px}.tabs button{font-weight:bold;background:none;border:none;border-radius:0;padding:12px 19px 13px;border-bottom:3px solid transparent;color:var(--muted)}.tabs .on{border-color:var(--blue);color:var(--blue)}
+.panel{border:1px solid var(--line);border-radius:14px;background:white;padding:23px;min-width:0}.grid{display:grid;grid-template-columns:255px minmax(0,1fr);gap:18px;align-items:start}
+.menu{padding:15px 12px}.menu .tag{padding:6px 11px 12px}.menu button{display:flex;align-items:center;width:100%;gap:13px;text-align:left;border:1px solid transparent;padding:12px;font-size:14px}
+.menu button.on{background:#eaf0ff;border-color:#cddcff;color:#1948ba;font-weight:bold}.menu button span:last-child{margin-left:auto}
+.prompt{background:#f2f6fc;border-radius:9px;padding:17px 19px;margin:17px 0;font-size:16px}.prompt p+p{margin-top:7px}.prompt small{font-size:13px;display:block}.choices{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.choices button{flex:1;min-width:120px}.choices .primary,.primary{background:var(--blue);color:white;border-color:var(--blue)}
+.good,.bad,.hint{font-weight:bold;color:#00765b;background:#e6f6f1;padding:3px 8px;border-radius:6px;font-size:13px}.bad{color:#a34217;background:#fff0e5}.hint{color:#2454ca;background:#eaf0ff}
+.answer{border-top:1px solid var(--line);margin-top:19px;padding-top:17px}.answer>p{margin:9px 0}
+.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.card{padding:16px;border:1px solid var(--line);border-radius:10px;min-width:0}.card h3{font-size:15px}.card p{font-size:14px;margin:9px 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.65 Consolas,monospace;background:#eff3f9;color:#123960;border-radius:7px;padding:13px;margin:11px 0}
+details{margin:14px 0 0}summary{cursor:pointer;font-size:14px;color:var(--blue);font-weight:bold}.line{border-top:1px solid var(--line);padding-top:17px;margin-top:18px}
+.casefoot{display:flex;align-items:center;justify-content:space-between;gap:8px}.casefoot button{font-size:14px}.notice{font-size:13px;color:var(--muted);margin:14px 0}
+footer{padding-block:23px 39px;font-size:13px}.bar{height:8px;border-radius:4px;background:#e8eef8;overflow:hidden;margin:7px 0 13px}.bar i{display:block;height:100%;background:#3769e1}.teal i{background:#128674}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px solid var(--line);padding:11px 4px;text-align:left}
+label{display:block;margin:16px 0;font-size:14px}input[type=range]{width:100%;accent-color:var(--blue);display:block}output{font-weight:bold;color:var(--blue);float:right}.price{font:600 32px system-ui;color:#1b55ce}
+@media(max-width:780px){header>div,main,footer{padding-inline:14px}.hero,.grid,.compare{grid-template-columns:1fr;gap:12px}.hero{padding:23px 0 15px}.stats{justify-content:flex-start;gap:12px}.metric{padding-left:10px;min-width:0}.metric b{font-size:25px}.metric span{font-size:12px}.tabs{gap:0;justify-content:space-between}.tabs button{padding:10px 5px;font-size:14px}.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:7px}.menu .tag,.menu button span:last-child{display:none}.menu button{padding:6px;gap:6px;font-size:13px}.panel:not(.menu){padding:16px}.links{gap:8px;font-size:12px}.brand{font-size:15px;gap:6px}.brand svg{width:25px}header>div{height:57px}.prompt{font-size:15px}.casefoot{flex-wrap:wrap}td,th{font-size:12px}.id{letter-spacing:0}}
+</style></head>
+<body>
+<header><div><div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#2454ca"/><path d="M8 24L15 11L22 24L28 11" stroke="white" stroke-width="3" stroke-linecap="round" fill="none"/></svg>DeepSeek Agent Lab</div><div class="links"><a id="pdf" href="report.pdf" hidden>研究报告 ↗</a><a href="https://github.com/yur92607-cloud/deepseek-agent-field-lab">GitHub ↗</a></div></div></header>
+<main><div class="hero"><div><div class="tag">FIELD STUDY &nbsp; / &nbsp; 01 &nbsp; · &nbsp; 2026.12</div><h1>哪些任务可以交给 Agent？</h1><p class="muted">用三个公开项目里的业务问题，测试两款本地小模型。<br>先作判断，再看模型原答、执行结果和失败原因。</p></div><div class="stats" id="stats"></div></div>
+<nav class="tabs" id="tabs" aria-label="工作流"></nav><div id="main"></div>
+<footer>独立研究 · 合成业务数据 · 本地实验回放，无在线推理。样本刻意覆盖易错点，不能代表生产准确率或当前 DeepSeek 云端模型表现。</footer></main>
+<script>
+const D=/*DATA*/null;
+const $=id=>document.getElementById(id),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const label=m=>m.model==='deepseek-r1'?'R1 蒸馏版':'Qwen2.5', tags={S:'智能问数',P:'需求评审',R:'AI 情报',M:'实验汇总',C:'成本试算'};
+let tab='R',id='R1',chosen={};
+$('pdf').hidden=!D.report;
+const metric=(x,t)=>'<div class="metric"><b>'+x+'</b><span>'+t+'</span></div>';
+$('stats').innerHTML=metric('18','合成任务')+metric(D.models.length,'已实测模型')+metric('03','业务场景');
+const badge=(v,t,f)=>'<span class="'+(v?'good':'bad')+'">'+esc(v?t:f)+'</span>';
+const out=x=>'<pre>'+esc(x)+'</pre>',opts=(c,a)=> c.options?.[a==='A'?0:1];
+function explain(c,ans){
+ if(c.id[0]==='S')return out(ans[0]);
+ if(c.id[0]==='P')return '<p>需求口径 · '+esc(opts(c,ans[0]))+'<br>评审决定 · '+esc(ans[1])+'</p>';
+ return '<p>'+esc(ans[0])+' · '+esc(ans[1])+'</p><p>摘句 · '+esc(opts(c,ans[2]))+'</p>'
+}
+const fields={R:['分类','筛选','摘句'],P:['理解','评审'],S:['双库执行']};
+function profile(c,m){
+ const r=m.rows.find(x=>x.id===id);
+ return '<div class="card"><div class="row"><h3>'+label(m)+' · 1.5B</h3>'+badge(r.checks.every(Boolean),'通过','未通过')+'</div>'+explain(c,r.answers)+
+ (tab==='S'?'<p>实际结果 · '+esc(JSON.stringify(r.detail))+'</p>':'')+'<div class="row">'+r.checks.map((b,i)=>badge(b,fields[tab][i]+' ✓',fields[tab][i]+' ×')).join('')+'</div><div class="notice">'+(r.ms/1000).toFixed(2)+' 秒 · '+r.calls.length+' 次推理 · '+r.calls.reduce((a,x)=>a+x.out,0)+' 输出 token</div></div>'
+}
+function change(k){tab=k;id=k+'1';render()}
+function pick(v){chosen[id]=v;render()}
+function render(){
+ $('tabs').innerHTML=Object.entries(tags).map(([k,v])=>'<button class="'+(tab===k?'on':'')+'" onclick="change(\''+k+'\')">'+v+'</button>').join('');
+ if(tab==='M')return summary();if(tab==='C')return cost();
+ const group=D.cases.filter(x=>x.id.startsWith(tab)), c=group.find(x=>x.id===id),idx=group.indexOf(c),past=chosen[id];
+ const side='<aside class="panel menu"><div class="tag">CASE FILES &nbsp; / &nbsp; 06</div>'+group.map(x=>'<button class="'+(x.id===id?'on':'')+'" onclick="id=\''+x.id+'\';render()"><span class="id">'+x.id+'</span>'+x.title+'<span>'+(chosen[x.id]?'✓':'›')+'</span></button>').join('')+'</aside>';
+ let html='<section class="panel"><div class="row"><h2>'+c.title+'</h2><span class="tag">'+id+' &nbsp; / &nbsp; '+(idx+1)+' of 6</span></div>';
+ html+='<div class="prompt">'+ (tab==='P'?'<small>业务规则</small>':'')+'<p>'+esc(c.q)+'</p>'+(tab==='P'?'<p><small>待评方案</small>'+esc(c.draft)+'</p>':'')+'</div>';
+ const items={R:['保留','过滤'],P:['通过','驳回'],S:['查看执行结果']}[tab];
+ if(tab==='S')html+='<details><summary>查看数据表与指标定义</summary><p>orders(user_id, order_date, amount, status) 按订单记录。GMV 与付费人数只计 success，人数去重。退款为 refunded。user_sessions(user_id, session_date) 按会话记录。</p></details>';
+ if(!past){
+ html+='<p class="muted">'+({R:'你会把这条消息放进 AI 行业日报吗？只收产品、价格和社区动态。',P:'你是评审员，是否放行这份方案？',S:'猜一猜，两款模型的查询能在两套数据上都得到正确结果吗？'})[tab]+'</p><div class="choices">'+items.map((v,i)=>'<button class="'+(!i?'primary':'')+'" onclick="pick(\''+v+'\')">'+v+'</button>').join('')+'</div>';
+ } else {
+ html+='<div class="answer" aria-live="polite"><div class="row"><h3>参考答案</h3>'+(tab==='S'||past==='回放'?'':badge(past===c.gold[1],'你的判断一致','你选择了「'+past+'」'))+'</div>'+explain(c,c.gold)+(tab==='S'?'<p>两套数据的预期结果 · '+esc(JSON.stringify(c.rows))+'</p>':'')+'<p>'+esc(c.note)+'</p></div>';
+ if(tab==='R'){const b=D.baseline.radar.find(x=>x.id===id);html+='<p class="notice">原项目静态规则 → '+(b.reject?'过滤（命中「'+esc(b.reason.split(':')[1])+'」）':'保留')+'</p>'}
+ if(tab==='S'&&idx<3){const b=D.baseline.sql[idx];html+='<details><summary>原项目的模板查询会返回什么？</summary>'+out(b.sql)+'<p>两套实测结果 · '+esc(JSON.stringify(b.rows))+'。注意题目要求的列数。</p></details>'}
+ html+='<div class="compare">'+D.models.map(m=>profile(c,m)).join('')+'</div>';
+ if(D.models.length<2)html+='<p class="notice">首版已上线原项目规则回放，完整模型对照实验尚未发布。</p>';
+ }
+ html+='<div class="casefoot line"><small>'+(past?'<button onclick="delete chosen[id];render()">重新判断</button>':'点击选项展开答案和模型对照')+'</small><button onclick="id=\''+group[(idx+1)%6].id+'\';render()">'+(idx===5?'回到首题':'下一题')+' →</button></div></section>';
+ $('main').innerHTML='<div class="grid">'+side+html+'</div>'
+}
+function summary(){
+ let h='<section class="panel"><h2>完整通过了几道题？</h2><p class="notice">每组 6 题，每道题所有子项均正确才算通过。单次测量，计时只含模型推理。两个角色的耗时相加。</p><div class="compare">';
+ D.models.forEach((m,i)=>{const s=m.summary;h+='<div class="card"><div class="row"><h3>'+label(m)+' · 1.5B</h3><b>'+s.all.passed+' / 18</b></div>'+['S','P','R'].map(k=>'<div class="row"><span>'+tags[k]+'</span><small>'+s[k].passed+' / 6 · 中位 '+(s[k].ms/1000).toFixed(2)+' 秒</small></div><div class="bar '+(i?'teal':'')+'"><i style="width:'+s[k].passed/6*100+'%"></i></div>').join('')+'<p>需求理解 / 评审（各 6 题） · '+s.P.parts.join(' / ')+'<br>分类 / 筛选 / 摘句（各 6 题） · '+s.R.parts.join(' / ')+'</p></div>'});
+ h+='</div><h3 class="line">哪些题值得复查？</h3><table><tr><th>题目</th>'+D.models.map(m=>'<th>'+label(m)+'</th>').join('')+'</tr>'+D.cases.map((c,i)=>'<tr><td><a href="#tabs" onclick="tab=\''+c.id[0]+'\';id=\''+c.id+'\';chosen[id]=\'回放\';render()">'+c.id+' '+c.title+'</a></td>'+D.models.map(m=>'<td>'+badge(m.rows[i].checks.every(Boolean),'通过','未通过')+'</td>').join('')+'</tr>').join('')+'</table></section>';$('main').innerHTML=h;
+}
+function cost(){
+ $('main').innerHTML='<section class="panel"><h2>云端推理费试算</h2><p class="notice">独立假设情景 · 不套用本地模型成功率。按 2026 年 12 月 24 日 DeepSeek 官方人民币标价，假定输入均未命中缓存，每次任务调用一次。</p><div class="compare"><div class="card">'+
+ [['n','月请求量',1000,100000,1000,10000],['inp','单次输入 token',100,6000,100,1000],['op','单次输出 token',50,2000,50,300],['rate','假设完成率（%）',10,100,1,80]].map(([i,t,mi,ma,s,v])=>'<label>'+t+'<output id="v'+i+'"></output><input id="'+i+'" type="range" min="'+mi+'" max="'+ma+'" step="'+s+'" value="'+v+'" oninput="calc()"></label>').join('')+'<select aria-label="计费时段" id="peak" onchange="calc()"><option value="1">空闲时段</option><option value="2">高峰时段</option></select></div><div id="estimate" class="card"></div></div><p class="notice">每个成功任务推理费 = 总推理费 ÷ 预计成功任务数。未包含人工、硬件、重试或外部工具费用。<a href="https://api-docs.deepseek.com/zh-cn/quick_start/pricing/">查看官方价目表 ↗</a></p></section>';calc()
+}
+function calc(){
+ const [n,i,o,r]=['n','inp','op','rate'].map(id=>{const v=+$(id).value;$('v'+id).textContent=v.toLocaleString();return v});
+ $('estimate').innerHTML=[['DeepSeek Flash',1,4],['DeepSeek V4 Pro',4.5,13.5]].map(([m,a,b])=>{const v=n*(a*i+b*o)*Number($('peak').value)/1e6;return '<h3>'+m+'</h3><div class="price">¥ '+v.toFixed(2)+' <small style="font-size:14px">/ 月</small></div><p>每个成功任务约 ¥ '+(v/n*100/r).toFixed(5)+'</p>'}).join('<div class="line"></div>')
+}
+render()
+</script></body></html>

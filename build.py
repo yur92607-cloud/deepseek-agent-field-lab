@@ -2,6 +2,7 @@
 from pathlib import Path
 import json
 from cases import cases,score
+from replay import evaluate
 from run import DIGESTS,verify
 
 root=Path(__file__).parent
@@ -11,7 +12,7 @@ def read(n):
 def build():
     models=[read(m) for m in DIGESTS if (root/'results'/(m+'.json')).is_file()]
     if len(models)==2:verify()
-    data=dict(cases=cases(),baseline=read('baseline'),models=models,report=(root/'docs/report.pdf').exists())
+    data=dict(replay=evaluate() if len(models)==2 else {},cases=cases(),baseline=read('baseline'),models=models,report=(root/'docs/report.pdf').exists())
     for c in data['cases'][:6]:
         c['rows']=score(c,c['gold'])[1]
     html=(root/'template.html').read_text(encoding='utf8')

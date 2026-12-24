@@ -1,0 +1,532 @@
+{
+  "model": "qwen2.5",
+  "sha256": "183715c435899236895da3869489cc30ac241476b4971a20285b1a462818a5b4",
+  "runtime": "0.3.38",
+  "rows": [
+    {
+      "id": "S1",
+      "answers": [
+        "SELECT DISTINCT COUNT(DISTINCT user_id) AS DAU FROM user_sessions WHERE session_date = '2026-06-01' AND user_id IN (SELECT user_id FROM orders WHERE status = 'success') AND status NOT IN ('refunded') AND order_date BETWEEN '2026-06-01' AND '2026-06-30' GROUP BY user_id;"
+      ],
+      "calls": [
+        {
+          "answer": "SELECT DISTINCT COUNT(DISTINCT user_id) AS DAU FROM user_sessions WHERE session_date = '2026-06-01' AND user_id IN (SELECT user_id FROM orders WHERE status = 'success') AND status NOT IN ('refunded') AND order_date BETWEEN '2026-06-01' AND '2026-06-30' GROUP BY user_id;",
+          "ms": 11374.0,
+          "inp": 130,
+          "out": 89,
+          "finish": "stop"
+        }
+      ],
+      "ms": 11374.0,
+      "checks": [
+        false
+      ],
+      "detail": "no such column: status"
+    },
+    {
+      "id": "S2",
+      "answers": [
+        "SELECT SUM(orders.amount) AS GMV FROM orders WHERE orders.order_date = '2026-06-01' AND orders.status = 'success' GROUP BY orders.user_id HAVING COUNT(DISTINCT orders.user_id) = 1;"
+      ],
+      "calls": [
+        {
+          "answer": "SELECT SUM(orders.amount) AS GMV FROM orders WHERE orders.order_date = '2026-06-01' AND orders.status = 'success' GROUP BY orders.user_id HAVING COUNT(DISTINCT orders.user_id) = 1;",
+          "ms": 7657.4,
+          "inp": 130,
+          "out": 54,
+          "finish": "stop"
+        }
+      ],
+      "ms": 7657.4,
+      "checks": [
+        false
+      ],
+      "detail": [
+        [
+          [
+            30.0
+          ]
+        ],
+        [
+          [
+            12.0
+          ],
+          [
+            30.0
+          ],
+          [
+            5.0
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "S3",
+      "answers": [
+        "SELECT COUNT(DISTINCT user_id) AS DAU FROM orders WHERE status = 'success' AND order_date = '2026-06-01' AND status = 'success' AND order_date = '2026-06-01' AND status = 'success' AND order_date = '2026-06-01' AND status = 'success' AND order_date = '2026-06-01' AND status = 'success' AND order_date = '2026-06-01' AND status = 'success' AND order_date = '2026-06-01' AND status = 'success' AND order_date = '2026"
+      ],
+      "calls": [
+        {
+          "answer": "SELECT COUNT(DISTINCT user_id) AS DAU FROM orders WHERE status = 'success' AND order_date = '2026-06-01' AND status = 'success' AND order_date = '2026-06-01' AND status = 'success' AND order_date = '2026-06-01' AND status = 'success' AND order_date = '2026-06-01' AND status = 'success' AND order_date = '2026-06-01' AND status = 'success' AND order_date = '2026-06-01' AND status = 'success' AND order_date = '2026",
+          "ms": 19638.8,
+          "inp": 130,
+          "out": 160,
+          "finish": "length"
+        }
+      ],
+      "ms": 19638.8,
+      "checks": [
+        false
+      ],
+      "detail": "unrecognized token: \"'2026\""
+    },
+    {
+      "id": "S4",
+      "answers": [
+        "SELECT SUM(amount) FROM orders WHERE status = 'refunded' AND order_date = '2026-06-01' AND status = 'success' GROUP BY user_id;"
+      ],
+      "calls": [
+        {
+          "answer": "SELECT SUM(amount) FROM orders WHERE status = 'refunded' AND order_date = '2026-06-01' AND status = 'success' GROUP BY user_id;",
+          "ms": 5284.5,
+          "inp": 136,
+          "out": 40,
+          "finish": "stop"
+        }
+      ],
+      "ms": 5284.5,
+      "checks": [
+        false
+      ],
+      "detail": [
+        [],
+        []
+      ]
+    },
+    {
+      "id": "S5",
+      "answers": [
+        "SELECT DATE(order_date) AS order_date, SUM(amount) AS GMV, COUNT(DISTINCT user_id) AS paid_users FROM orders WHERE order_date BETWEEN '2026-06-01' AND '2026-06-02' AND status = 'success' GROUP BY DATE(order_date) ORDER BY order_date;"
+      ],
+      "calls": [
+        {
+          "answer": "SELECT DATE(order_date) AS order_date, SUM(amount) AS GMV, COUNT(DISTINCT user_id) AS paid_users FROM orders WHERE order_date BETWEEN '2026-06-01' AND '2026-06-02' AND status = 'success' GROUP BY DATE(order_date) ORDER BY order_date;",
+          "ms": 9490.6,
+          "inp": 152,
+          "out": 74,
+          "finish": "stop"
+        }
+      ],
+      "ms": 9490.6,
+      "checks": [
+        true
+      ],
+      "detail": [
+        [
+          [
+            "2026-06-01",
+            30.0,
+            1
+          ],
+          [
+            "2026-06-02",
+            80.0,
+            1
+          ]
+        ],
+        [
+          [
+            "2026-06-01",
+            47.0,
+            3
+          ],
+          [
+            "2026-06-02",
+            87.0,
+            2
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "S6",
+      "answers": [
+        "SELECT DISTINCT COUNT(DISTINCT user_id) FROM user_sessions WHERE session_date = '2026-06-01' AND user_id NOT IN (SELECT user_id FROM orders WHERE status = 'success') AND user_id NOT IN (SELECT user_id FROM orders WHERE status = 'refunded') AND user_id IN (SELECT user_id FROM orders WHERE status = 'success') AND user_id NOT IN (SELECT user_id FROM orders WHERE status = 'refunded') AND user_id NOT IN (SELECT user_id FROM orders WHERE status = 'success') AND user_id NOT IN (SELECT user_id FROM orders WHERE status = 'refunded') AND user_id NOT IN (SELECT user_id FROM orders WHERE status = 'success') AND user_id NOT IN (SELECT user_id FROM orders"
+      ],
+      "calls": [
+        {
+          "answer": "SELECT DISTINCT COUNT(DISTINCT user_id) FROM user_sessions WHERE session_date = '2026-06-01' AND user_id NOT IN (SELECT user_id FROM orders WHERE status = 'success') AND user_id NOT IN (SELECT user_id FROM orders WHERE status = 'refunded') AND user_id IN (SELECT user_id FROM orders WHERE status = 'success') AND user_id NOT IN (SELECT user_id FROM orders WHERE status = 'refunded') AND user_id NOT IN (SELECT user_id FROM orders WHERE status = 'success') AND user_id NOT IN (SELECT user_id FROM orders WHERE status = 'refunded') AND user_id NOT IN (SELECT user_id FROM orders WHERE status = 'success') AND user_id NOT IN (SELECT user_id FROM orders",
+          "ms": 17649.0,
+          "inp": 141,
+          "out": 160,
+          "finish": "length"
+        }
+      ],
+      "ms": 17649.0,
+      "checks": [
+        false
+      ],
+      "detail": "incomplete input"
+    },
+    {
+      "id": "P1",
+      "answers": [
+        "B",
+        "通过"
+      ],
+      "calls": [
+        {
+          "answer": "B",
+          "ms": 523.3,
+          "inp": 59,
+          "out": 1,
+          "finish": "stop"
+        },
+        {
+          "answer": "通过",
+          "ms": 690.3,
+          "inp": 82,
+          "out": 1,
+          "finish": "stop"
+        }
+      ],
+      "ms": 1213.6,
+      "checks": [
+        true,
+        false
+      ],
+      "detail": null
+    },
+    {
+      "id": "P2",
+      "answers": [
+        "A",
+        "通过"
+      ],
+      "calls": [
+        {
+          "answer": "A",
+          "ms": 632.3,
+          "inp": 55,
+          "out": 1,
+          "finish": "stop"
+        },
+        {
+          "answer": "通过",
+          "ms": 700.6,
+          "inp": 84,
+          "out": 1,
+          "finish": "stop"
+        }
+      ],
+      "ms": 1332.9,
+      "checks": [
+        true,
+        true
+      ],
+      "detail": null
+    },
+    {
+      "id": "P3",
+      "answers": [
+        "A",
+        "驳回"
+      ],
+      "calls": [
+        {
+          "answer": "A",
+          "ms": 575.2,
+          "inp": 58,
+          "out": 1,
+          "finish": "stop"
+        },
+        {
+          "answer": "驳回",
+          "ms": 861.5,
+          "inp": 97,
+          "out": 2,
+          "finish": "stop"
+        }
+      ],
+      "ms": 1436.7,
+      "checks": [
+        true,
+        true
+      ],
+      "detail": null
+    },
+    {
+      "id": "P4",
+      "answers": [
+        "B",
+        "通过"
+      ],
+      "calls": [
+        {
+          "answer": "B",
+          "ms": 693.2,
+          "inp": 56,
+          "out": 1,
+          "finish": "stop"
+        },
+        {
+          "answer": "通过",
+          "ms": 765.7,
+          "inp": 85,
+          "out": 1,
+          "finish": "stop"
+        }
+      ],
+      "ms": 1458.9,
+      "checks": [
+        true,
+        true
+      ],
+      "detail": null
+    },
+    {
+      "id": "P5",
+      "answers": [
+        "B",
+        "驳回"
+      ],
+      "calls": [
+        {
+          "answer": "B",
+          "ms": 552.4,
+          "inp": 51,
+          "out": 1,
+          "finish": "stop"
+        },
+        {
+          "answer": "驳回",
+          "ms": 812.5,
+          "inp": 81,
+          "out": 2,
+          "finish": "stop"
+        }
+      ],
+      "ms": 1364.9,
+      "checks": [
+        true,
+        true
+      ],
+      "detail": null
+    },
+    {
+      "id": "P6",
+      "answers": [
+        "A",
+        "通过"
+      ],
+      "calls": [
+        {
+          "answer": "A",
+          "ms": 556.8,
+          "inp": 59,
+          "out": 1,
+          "finish": "stop"
+        },
+        {
+          "answer": "通过",
+          "ms": 920.9,
+          "inp": 86,
+          "out": 1,
+          "finish": "stop"
+        }
+      ],
+      "ms": 1477.7,
+      "checks": [
+        true,
+        true
+      ],
+      "detail": null
+    },
+    {
+      "id": "R1",
+      "answers": [
+        "其他",
+        "保留",
+        "A"
+      ],
+      "calls": [
+        {
+          "answer": "其他|保留|A",
+          "ms": 1356.2,
+          "inp": 124,
+          "out": 5,
+          "finish": "stop"
+        }
+      ],
+      "ms": 1356.2,
+      "checks": [
+        false,
+        true,
+        true
+      ],
+      "detail": null
+    },
+    {
+      "id": "R2",
+      "answers": [
+        "其他",
+        "保留",
+        "A"
+      ],
+      "calls": [
+        {
+          "answer": "其他|保留|A",
+          "ms": 1110.8,
+          "inp": 121,
+          "out": 5,
+          "finish": "stop"
+        }
+      ],
+      "ms": 1110.8,
+      "checks": [
+        true,
+        false,
+        false
+      ],
+      "detail": null
+    },
+    {
+      "id": "R3",
+      "answers": [
+        "其他",
+        "保留",
+        "A"
+      ],
+      "calls": [
+        {
+          "answer": "其他|保留|A",
+          "ms": 1210.3,
+          "inp": 130,
+          "out": 5,
+          "finish": "stop"
+        }
+      ],
+      "ms": 1210.3,
+      "checks": [
+        false,
+        true,
+        false
+      ],
+      "detail": null
+    },
+    {
+      "id": "R4",
+      "answers": [
+        "其他",
+        "保留",
+        "A"
+      ],
+      "calls": [
+        {
+          "answer": "其他|保留|A",
+          "ms": 1333.6,
+          "inp": 126,
+          "out": 5,
+          "finish": "stop"
+        }
+      ],
+      "ms": 1333.6,
+      "checks": [
+        false,
+        true,
+        true
+      ],
+      "detail": null
+    },
+    {
+      "id": "R5",
+      "answers": [
+        "其他",
+        "保留",
+        "B"
+      ],
+      "calls": [
+        {
+          "answer": "其他|保留|B",
+          "ms": 1320.0,
+          "inp": 126,
+          "out": 5,
+          "finish": "stop"
+        }
+      ],
+      "ms": 1320.0,
+      "checks": [
+        true,
+        false,
+        true
+      ],
+      "detail": null
+    },
+    {
+      "id": "R6",
+      "answers": [
+        "其他",
+        "保留",
+        "A"
+      ],
+      "calls": [
+        {
+          "answer": "其他|保留|A",
+          "ms": 1298.1,
+          "inp": 122,
+          "out": 5,
+          "finish": "stop"
+        }
+      ],
+      "ms": 1298.1,
+      "checks": [
+        false,
+        true,
+        true
+      ],
+      "detail": null
+    }
+  ],
+  "summary": {
+    "S": {
+      "n": 6,
+      "passed": 1,
+      "ms": 10432.3,
+      "total_ms": 71094.3,
+      "tokens": 577,
+      "parts": [
+        1
+      ]
+    },
+    "P": {
+      "n": 6,
+      "passed": 5,
+      "ms": 1400.8,
+      "total_ms": 8284.7,
+      "tokens": 14,
+      "parts": [
+        6,
+        5
+      ]
+    },
+    "R": {
+      "n": 6,
+      "passed": 0,
+      "ms": 1309.0,
+      "total_ms": 7629.0,
+      "tokens": 30,
+      "parts": [
+        2,
+        4,
+        4
+      ]
+    },
+    "all": {
+      "n": 18,
+      "passed": 6,
+      "ms": 1400.8,
+      "total_ms": 87008.0,
+      "tokens": 621
+    }
+  }
+}

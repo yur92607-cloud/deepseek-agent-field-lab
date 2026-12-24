@@ -1,0 +1,487 @@
+{
+  "model": "deepseek-r1",
+  "sha256": "aabd4debf0c8f08881923f2c25fc0fdeed24435271c2b3e92c4af36704040dbc",
+  "runtime": "0.3.38",
+  "rows": [
+    {
+      "id": "S1",
+      "answers": [
+        "SELECT DAU FROM orders WHERE date >= '2026-06-01';"
+      ],
+      "calls": [
+        {
+          "answer": "SELECT DAU FROM orders WHERE date >= '2026-06-01';",
+          "ms": 3013.0,
+          "inp": 125,
+          "out": 20,
+          "finish": "stop"
+        }
+      ],
+      "ms": 3013.0,
+      "checks": [
+        false
+      ],
+      "detail": "no such column: DAU"
+    },
+    {
+      "id": "S2",
+      "answers": [
+        "SELECT SUM(MEMBERS.GMV) AS GMV FROM_orders WHERE (order_date >= '2026-06-01') AND (order_date LIKE '%2026-06-01%') AND (status = 'success') AND (MEMBERS.GMV IS NOT NULL) ORDER BY GMV DESC LIMIT 1 OFFSET 0 FROM_orders;"
+      ],
+      "calls": [
+        {
+          "answer": "SELECT SUM(MEMBERS.GMV) AS GMV FROM_orders WHERE (order_date >= '2026-06-01') AND (order_date LIKE '%2026-06-01%') AND (status = 'success') AND (MEMBERS.GMV IS NOT NULL) ORDER BY GMV DESC LIMIT 1 OFFSET 0 FROM_orders;",
+          "ms": 9423.9,
+          "inp": 125,
+          "out": 79,
+          "finish": "stop"
+        }
+      ],
+      "ms": 9423.9,
+      "checks": [
+        false
+      ],
+      "detail": "near \"FROM_orders\": syntax error"
+    },
+    {
+      "id": "S3",
+      "answers": [
+        "SELECT COUNT(*) FROM orders WHERE status = 'success' AND user_id NOT NULL AND date >= '2026-06-01';"
+      ],
+      "calls": [
+        {
+          "answer": "SELECT COUNT(*) FROM orders WHERE status = 'success' AND user_id NOT NULL AND date >= '2026-06-01';",
+          "ms": 3619.4,
+          "inp": 125,
+          "out": 31,
+          "finish": "stop"
+        }
+      ],
+      "ms": 3619.4,
+      "checks": [
+        false
+      ],
+      "detail": "no such column: date"
+    },
+    {
+      "id": "S4",
+      "answers": [
+        "SELECT SUM(amount) AS totalAmount FROM orders WHERE status = 'success' AND date >= '2026-06-01' AND status = 'refunded';"
+      ],
+      "calls": [
+        {
+          "answer": "SELECT SUM(amount) AS totalAmount FROM orders WHERE status = 'success' AND date >= '2026-06-01' AND status = 'refunded';",
+          "ms": 4139.2,
+          "inp": 131,
+          "out": 37,
+          "finish": "stop"
+        }
+      ],
+      "ms": 4139.2,
+      "checks": [
+        false
+      ],
+      "detail": "no such column: date"
+    },
+    {
+      "id": "S5",
+      "answers": [
+        "SELECT date, gmv, count(user_id) AS paid_count FROM orders WHERE date BETWEEN '2026-06-01' AND '2026-06-02';"
+      ],
+      "calls": [
+        {
+          "answer": "SELECT date, gmv, count(user_id) AS paid_count FROM orders WHERE date BETWEEN '2026-06-01' AND '2026-06-02';",
+          "ms": 4860.9,
+          "inp": 147,
+          "out": 43,
+          "finish": "stop"
+        }
+      ],
+      "ms": 4860.9,
+      "checks": [
+        false
+      ],
+      "detail": "no such column: date"
+    },
+    {
+      "id": "S6",
+      "answers": [
+        "SELECT COUNT(DAU) AS total FROM user_sessions WHERE DAU > 0 AND status = 'success' AND order_date >= '2026-06-01';"
+      ],
+      "calls": [
+        {
+          "answer": "SELECT COUNT(DAU) AS total FROM user_sessions WHERE DAU > 0 AND status = 'success' AND order_date >= '2026-06-01';",
+          "ms": 4907.6,
+          "inp": 136,
+          "out": 39,
+          "finish": "stop"
+        }
+      ],
+      "ms": 4907.6,
+      "checks": [
+        false
+      ],
+      "detail": "no such column: DAU"
+    },
+    {
+      "id": "P1",
+      "answers": [
+        "A",
+        "驳回"
+      ],
+      "calls": [
+        {
+          "answer": "A",
+          "ms": 409.0,
+          "inp": 54,
+          "out": 1,
+          "finish": "stop"
+        },
+        {
+          "answer": "驳回",
+          "ms": 626.7,
+          "inp": 77,
+          "out": 2,
+          "finish": "stop"
+        }
+      ],
+      "ms": 1035.7,
+      "checks": [
+        false,
+        true
+      ],
+      "detail": null
+    },
+    {
+      "id": "P2",
+      "answers": [
+        "A",
+        "通过"
+      ],
+      "calls": [
+        {
+          "answer": "A",
+          "ms": 456.1,
+          "inp": 50,
+          "out": 1,
+          "finish": "stop"
+        },
+        {
+          "answer": "通过",
+          "ms": 653.2,
+          "inp": 79,
+          "out": 1,
+          "finish": "stop"
+        }
+      ],
+      "ms": 1109.3,
+      "checks": [
+        true,
+        true
+      ],
+      "detail": null
+    },
+    {
+      "id": "P3",
+      "answers": [
+        "A",
+        "驳回"
+      ],
+      "calls": [
+        {
+          "answer": "A",
+          "ms": 492.2,
+          "inp": 53,
+          "out": 1,
+          "finish": "stop"
+        },
+        {
+          "answer": "驳回",
+          "ms": 897.6,
+          "inp": 92,
+          "out": 3,
+          "finish": "stop"
+        }
+      ],
+      "ms": 1389.8,
+      "checks": [
+        true,
+        true
+      ],
+      "detail": null
+    },
+    {
+      "id": "P4",
+      "answers": [
+        "A",
+        "通过"
+      ],
+      "calls": [
+        {
+          "answer": "A",
+          "ms": 500.8,
+          "inp": 51,
+          "out": 1,
+          "finish": "stop"
+        },
+        {
+          "answer": "通过",
+          "ms": 688.0,
+          "inp": 80,
+          "out": 1,
+          "finish": "stop"
+        }
+      ],
+      "ms": 1188.8,
+      "checks": [
+        false,
+        true
+      ],
+      "detail": null
+    },
+    {
+      "id": "P5",
+      "answers": [
+        "A",
+        "通过"
+      ],
+      "calls": [
+        {
+          "answer": "A",
+          "ms": 481.6,
+          "inp": 46,
+          "out": 1,
+          "finish": "stop"
+        },
+        {
+          "answer": "通过",
+          "ms": 752.7,
+          "inp": 76,
+          "out": 1,
+          "finish": "stop"
+        }
+      ],
+      "ms": 1234.3,
+      "checks": [
+        false,
+        false
+      ],
+      "detail": null
+    },
+    {
+      "id": "P6",
+      "answers": [
+        "A",
+        "通过"
+      ],
+      "calls": [
+        {
+          "answer": "A",
+          "ms": 620.5,
+          "inp": 54,
+          "out": 1,
+          "finish": "stop"
+        },
+        {
+          "answer": "通过",
+          "ms": 765.8,
+          "inp": 81,
+          "out": 1,
+          "finish": "stop"
+        }
+      ],
+      "ms": 1386.3,
+      "checks": [
+        true,
+        true
+      ],
+      "detail": null
+    },
+    {
+      "id": "R1",
+      "answers": [
+        "玩法创新",
+        "保留",
+        "A"
+      ],
+      "calls": [
+        {
+          "answer": "玩法创新|保留|A",
+          "ms": 1872.2,
+          "inp": 119,
+          "out": 9,
+          "finish": "stop"
+        }
+      ],
+      "ms": 1872.2,
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "detail": null
+    },
+    {
+      "id": "R2",
+      "answers": [
+        "玩法创新",
+        "保留",
+        "A"
+      ],
+      "calls": [
+        {
+          "answer": "玩法创新|保留|A",
+          "ms": 1809.3,
+          "inp": 116,
+          "out": 9,
+          "finish": "stop"
+        }
+      ],
+      "ms": 1809.3,
+      "checks": [
+        false,
+        false,
+        false
+      ],
+      "detail": null
+    },
+    {
+      "id": "R3",
+      "answers": [
+        "其他",
+        "保留",
+        "B"
+      ],
+      "calls": [
+        {
+          "answer": "其他|保留|B",
+          "ms": 1463.9,
+          "inp": 125,
+          "out": 5,
+          "finish": "stop"
+        }
+      ],
+      "ms": 1463.9,
+      "checks": [
+        false,
+        true,
+        true
+      ],
+      "detail": null
+    },
+    {
+      "id": "R4",
+      "answers": [
+        "商业模式",
+        "保留",
+        "A"
+      ],
+      "calls": [
+        {
+          "answer": "商业模式|保留|A",
+          "ms": 1841.5,
+          "inp": 121,
+          "out": 6,
+          "finish": "stop"
+        }
+      ],
+      "ms": 1841.5,
+      "checks": [
+        false,
+        true,
+        true
+      ],
+      "detail": null
+    },
+    {
+      "id": "R5",
+      "answers": [
+        "商业模式",
+        "保留",
+        "B"
+      ],
+      "calls": [
+        {
+          "answer": "商业模式|保留|B",
+          "ms": 2488.9,
+          "inp": 121,
+          "out": 11,
+          "finish": "stop"
+        }
+      ],
+      "ms": 2488.9,
+      "checks": [
+        false,
+        false,
+        true
+      ],
+      "detail": null
+    },
+    {
+      "id": "R6",
+      "answers": [
+        "商业模式",
+        "保留",
+        "A"
+      ],
+      "calls": [
+        {
+          "answer": "商业模式|保留|A",
+          "ms": 1791.0,
+          "inp": 117,
+          "out": 6,
+          "finish": "stop"
+        }
+      ],
+      "ms": 1791.0,
+      "checks": [
+        false,
+        true,
+        true
+      ],
+      "detail": null
+    }
+  ],
+  "summary": {
+    "S": {
+      "n": 6,
+      "passed": 0,
+      "ms": 4500.0,
+      "total_ms": 29964.0,
+      "tokens": 249,
+      "parts": [
+        0
+      ]
+    },
+    "P": {
+      "n": 6,
+      "passed": 3,
+      "ms": 1211.5,
+      "total_ms": 7344.2,
+      "tokens": 15,
+      "parts": [
+        3,
+        5
+      ]
+    },
+    "R": {
+      "n": 6,
+      "passed": 1,
+      "ms": 1825.4,
+      "total_ms": 11266.8,
+      "tokens": 46,
+      "parts": [
+        1,
+        4,
+        5
+      ]
+    },
+    "all": {
+      "n": 18,
+      "passed": 4,
+      "ms": 1825.4,
+      "total_ms": 48575.0,
+      "tokens": 310
+    }
+  }
+}

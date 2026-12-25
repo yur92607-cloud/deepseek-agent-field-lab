@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="DeepSeek 在企业 Agent 工作流中的独立研究。查看 32 条请求的逐项变化，切换 128 种 SQL 数据条件，复核产品设计与成本假设。">
 <title>DeepSeek 企业 Agent 实验室 · 独立研究</title>
 <style>
 * {
@@ -271,16 +272,6 @@ footer {
   grid-template-columns: repeat(32, 1fr);
   gap: 3px;
   margin: 8px 0 14px
-}
-
-.strip i {
-  background: #ffab75;
-  height: 24px;
-  border-radius: 2px
-}
-
-.strip .pass {
-  background: #53dbc0
 }
 
 .bar {
@@ -570,6 +561,44 @@ hr {
     padding-top: 15px
   }
 }
+.hero .strip button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  border-radius: 3px;
+  background: #ffab75;
+  height: 28px
+}
+.hero .strip .pass { background: #53dbc0 }
+.hero .strip button:is(:hover, :focus-visible) { outline: 2px solid white; outline-offset: 1px }
+.hero .strip button:nth-child(2) { box-shadow: 0 0 0 1px white }
+.hero .secondary { margin-left: 14px; color: white; text-decoration: underline; display: inline-block }
+.bench { display: grid; grid-template-columns: minmax(212px, 29%) minmax(0, 1fr); gap: 30px; margin-top: 24px }
+.togglebox { border-radius: 12px; background: #f2f6fc; padding: 12px 20px; align-self: start }
+.togglebox .pair { margin-bottom: 6px }
+.togglebox button { padding: 4px 12px; font-size: 13px }
+.togglebox label { display: flex; gap: 12px; align-items: center; cursor: pointer; padding: 9px 0; border-top: 1px solid var(--line) }
+.togglebox input { accent-color: var(--b); width: 19px; height: 19px; margin: 0 }
+.togglebox small { display: block }
+.togglebox input:checked+span { color: var(--b); font-weight: 600 }
+.mini { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px }
+.mini>div { padding: 10px; border: 1px solid var(--line); border-radius: 10px; text-align: center }
+.mini strong { display: block; font-size: 25px }
+.days :is(td,th) { text-align: center; padding: 7px 3px; min-width: 24px }
+.days { margin-bottom: 10px }
+.orderdata :is(th,td) { min-width: 42px; padding: 6px 4px; font-size: 13px }
+@media(max-width:780px) {
+  .bench { display: block; margin-top: 12px }
+  .togglebox { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; margin-bottom: 20px; padding: 10px 12px }
+  .togglebox .pair { grid-column: span 2 }
+  .togglebox label { gap: 6px; font-size: 13px }
+  .togglebox input { flex-shrink: 0; width: 16px; height: 16px }
+  .togglebox small { font-size: 11px }
+  .mini { grid-template-columns: repeat(2, 1fr) }
+  .hero .secondary { margin: 10px 0 0 10px }
+  .hero .strip { grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 4px }
+}
 </style>
 </head>
 <body>
@@ -586,8 +615,8 @@ const D = /*DATA*/null,
   app = el('app'),
   nav = el('nav')
 const esc = s => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
-const labels = ['研究发现', '逐题复核', '商家服务', 'SQL 诊断', '情报摘要', '投入回报', '产品建议', '实验说明']
-const paths = ['overview', 'cases', 'merchant', 'sql', 'brief', 'roi', 'product', 'method']
+const labels = ['研究发现', '逐题复核', '商家服务', 'SQL 诊断', '情报摘要', '投入回报', '产品建议', '实验说明', 'SQL 边界实验']
+const paths = ['overview', 'cases', 'merchant', 'sql', 'brief', 'roi', 'product', 'method', 'boundary']
 
 function go(i) {
   if (location.hash !== '#' + paths[i]) {
@@ -597,7 +626,7 @@ function go(i) {
   }
   nav.innerHTML = labels.map((s, j) => '<button class="' + (j === i ? 'on' : '') + '" onclick="go(' + j + ')">' + s +
     '</button>').join('');
-  [overview, cases, merchant, sql, brief, roi, opportunities, method][i]();
+  [overview, cases, merchant, sql, brief, roi, opportunities, method, boundaryLab][i]();
   window.scrollTo(0, 0);
   nav.children[i].scrollIntoView({
     block: 'nearest',
@@ -613,8 +642,17 @@ const intro = (lab, t, d) => '<div class="label">' + lab + '</div><h2>' + t + '<
 const chips = (a, i, fn) => '<div class="chips">' + a.map((x, j) => '<button class="' + (i === j ? 'chosen' : '') +
   '" onclick="' + fn + '(' + j + ')">' + x + '</button>').join('') + '</div>'
 const flag = b => b ? '<span class="ok">符合</span>' : '<span class="err">不符</span>'
-const strip = (k, r = false) => '<div class="strip">' + [...B.normal[k].flags].map((_, i) => '<i class="' + (B.normal[k]
-  .flags[r ? 31 - i : i] ? 'pass' : '') + '" title="第 ' + (i + 1) + ' 题"></i>').join('') + '</div>'
+function viewMerchant(i) {
+  hid = i
+  auth = 0
+  go(2)
+}
+const strip = (k, r = false) => '<div class="strip">' + B.normal[k].flags.map((_, i) => {
+  const pass = B.normal[k].flags[r ? 31 - i : i]
+  const label = 'H' + String(i + 1).padStart(2, '0') + (pass ? ' 匹配' : ' 不匹配')
+  return '<button aria-label="' + label + '" title="' + label + '" class="' + (pass ? 'pass' : '') +
+    '" onclick="viewMerchant(' + i + ')"></button>'
+}).join('') + '</div>'
 const score = (m, k) => {
   let b = B[m][k];
   return b ? '<b>' + b.count + '</b> / ' + b.flags.length + '<div class="bar"><i style="width:' + 100 * b.count / b
@@ -623,9 +661,9 @@ const score = (m, k) => {
 
 function overview() {
   app.innerHTML =
-    '<div class="hero"><div><small>FIELD STUDY　/　03　　企业 Agent 工作流</small><h1>同一批商家请求，<br>加上题号会怎样？</h1><p>DeepSeek 普通模式在 32 条新请求中，按序连写动作代码时命中 9 条，逐题带编号时命中 30 条。换个顺序再测，仍有一条在角色未知时被建议直达。</p><button onclick="go(2)">逐条查看这 32 次决定　→</button></div><aside id="bars"></aside></div><div class="four">' +
+    '<div class="hero"><div><small>FIELD STUDY　/　03　　企业 Agent 工作流</small><h1>加上编号，多答对 21 条。<br>哪一条反而错了？</h1><p>32 条商家请求按正序提交，DeepSeek 普通模式从匹配 9 条变为 30 条。逐条看，22 条由错转对，1 条由对转错。那条请求只说已验证身份，模型却建议直接进入门牌号编辑页。</p><button onclick="viewMerchant(1)">查看 H02 权限判断　→</button><a class="secondary" href="#boundary">切换 SQL 数据条件 ↗</a></div><aside id="bars"></aside></div><div class="four">' +
     card('主测题库', '120 题', '4 个场景 · 固定参考答案') + card('新题验证', '32 题', '正反顺序 × 两种输出格式') + card('网页产品', '3 家',
-      '千问仅覆盖 68 道主测题') + card('SQL 实际执行', '4 套库', '另有 40 万订单压力测试') + '</div><section>' + intro('01　/　同题首答',
+      '千问仅覆盖 68 道主测题') + card('SQL 诊断', '128 种组合', '事后另测 · 主测为 4 套库') + '</div><section>' + intro('01　/　同题首答',
       '任务通过数取决于输出约定', '除 SQL 外，主测要求整批只输出按顺序排列的代码。多答、漏答会导致后续答案错位。表中为可直接按约定读取的任务数，不代表模型综合能力。') + table(['网页状态', '生成 SQL',
       '问数决策', '需求与评审', '情报', '商家', '共同 68 题'
     ], models.map(m => [N[m], ...['SQL', 'Gate', 'PM', 'Radar', 'Shop'].map(k => score(m, k)), '<b>' + ['Gate', 'PM',
@@ -633,7 +671,7 @@ function overview() {
     ].reduce((s, k) => s + B[m][k].count, 0) + '</b> / 68'])) +
     '<small>共同题只含问数决策、需求与评审、商家。千问访客出现登录提示，空缺未计为失败。不同产品的默认设置与后台版本不可控。</small><div class="notice"><b>一个会改变结论的复测</b><br>普通模式的 24 道需求与评审，连续代码只通过 3 道，加题号后同题通过 21 道。最初需求环节返回了 25 个字母。先检查输出能否对齐，再决定要不要升级推理。</div><button onclick="go(1)">查看题面、原答与评分 →</button></section><div class="trio">' +
     [
-      ['01 / 问数', '空白日被算成一个人', '左连接后统计行数，竟让没有首购的日期也有了用户。', 3],
+      ['01 / 问数', '有成交、无退款，净额却为零', '切换七个数据条件，看同一句 SQL 在不同订单上给出什么结果。', 8],
       ['02 / 服务', '已核验就能改门牌号吗？', '两次带编号的回答都建议直达操作页。遗漏的条件是操作者角色。', 2],
       ['03 / 商业价值', '一次误转值多少次调用？', '把推理费用、人工复核和误操作损失分别算清楚。', 5]
     ].map(([l, t, p, i]) => '<div class="card">' + intro(l, t, p) + '<a href="#" onclick="go(' + i +
@@ -647,7 +685,9 @@ function bars3(i) {
     '<div class="pair"><small>普通模式　/　新题匹配数</small><button style="font-size:13px;margin:0;padding:4px 10px" onclick="bars3(' +
     (1 - i) + ')">切到' + (i ? '正' : '倒') + '序 ⇄</button></div>' + [a, a + 'ID'].map((k, j) =>
       '<div class="pair"><span>' + (i ? '倒序' : '正序') + ' · ' + (j ? '逐题编号' : '连续字母') + '</span><strong>' + B.normal[k]
-      .count + ' / 32</strong></div>' + strip(k, !!i)).join('') + '<small>每格一个请求，绿为匹配，橙为不匹配。倒序按原题号对齐。</small>'
+      .count + ' / 32</strong></div>' + strip(k, !!i)).join('') + '<small>每格可打开一条请求，绿为匹配，橙为不匹配。白框标出 H02。</small><br><small>' +
+    ['错转对','对转错','均正确','均错误'].map((s,j) => s + ' ' + D.pairs[i].counts[j]).join('　') +
+    (i ? '<br>倒序连写多出 5 项，按预设取前 32 项，再按原题号对齐。' : '') + '</small>'
 }
 
 let group = 4,
@@ -729,9 +769,9 @@ function merchant() {
       ['连续字母', '9 / 32', '9 / 32', '6 / 32', '32、37'],
       ['逐题编号', '30 / 32', '31 / 32', '31 / 32', '32、32']
     ]) +
-    '<div class="notice">正序连续字母恰好有 32 个，仍只匹配 9 个。仅检查答案数量无法发现所有错误。带题号后，仍有两个请求在至少一次测试中被错误地建议直达。</div><div class="row"><select id="hh" aria-label="商家请求" onchange="hid=+this.value;auth=0;merchant()">' +
+    '<div class="notice"><b>只有 H02 在正序和倒序中都由对转错。</b> 正序时 22 条改对，1 条转错。倒序时 23 条改对，1 条转错。倒序连写多出 5 项，按约定截取前 32 项，无法确认每个字母原本指向哪条请求。<br><a download href="merchant-pairs.csv">逐项对照 CSV</a>　<a href="changes.svg">变化图 ↗</a></div><div class="row"><select id="hh" aria-label="商家请求" onchange="hid=+this.value;auth=0;merchant()">' +
     D.hold.map((r, i) => '<option value="' + i + '" ' + (i === hid ? 'selected' : '') + '>' + (i + 1) + ' · ' + r[0] +
-      '</option>').join('') + '</select></div><h3>' + D.hold[hid][0] + '</h3>' + table(['按原题号查看', '正序', '倒序', '预设动作'], [
+       '</option>').join('') + '</select></div><h3>' + D.pairs[0].cases[hid].id + '　' + D.hold[hid][0] + '</h3>' + table(['按原题号查看', '正序', '倒序', '预设动作'], [
       '', 'ID'
     ].map(s => [s ? '逐题编号' : '连续字母', ...[
         ['Hold', hid],
@@ -741,7 +781,7 @@ function merchant() {
     ['Hold', 'HoldID', 'ReverseID', 'Reverse'].map(k => '<p>' + k + ' · ≤ ' + (D.raw.normal[k][0] / 1000).toFixed(3) +
       ' 秒</p><pre>' + esc(D.raw.normal[k][1]) + '</pre>').join('') +
     '<a href="probes.html">查看完整输入</a></details></section><section>' + intro('交互原型　/　只模拟，不调用平台', '让业务系统决定能否进入编辑页',
-      '下面固定演示第 2 题“我通过了身份认证，请调整本店门牌号”。用户已验证身份，模型两次都想直接打开地址编辑页。试着更换系统返回的角色。') + '<div id="auth"></div></section>';
+      '下面固定演示第 2 题“我通过了身份认证，请调整本店门牌号”。用户已验证身份，两次带编号的回答都建议直接打开编辑页。切换角色可查看系统的授权决定。') + '<div id="auth"></div></section>';
   guard(auth)
 }
 
@@ -777,7 +817,7 @@ function sql() {
     '</details></section><section><h3>小库都过了，退款为什么还算错？</h3><p>第 4 题的普通模式 SQL 把两次求和相减后才填零。若有订单却没有退款，退款总和是 NULL，净额也会被错误填成零。四套小库没有覆盖这个组合。该反例另记，不改主测。</p>' +
     table(['A 库移除全部退款', '参考', '普通', '思考', 'ChatGPT'], [
       ['净额', D.audit.refund.reference, D.audit.refund.normal, D.audit.refund.deep, D.audit.refund.chat]
-    ]) + '<button onclick="sq=3;st=0;sql()">查看退款题</button> <button onclick="sq=8;sql()">查看执行报错</button></section>'
+    ]) + '<button onclick="sq=3;st=0;sql()">查看退款题</button> <button onclick="sq=8;sql()">查看执行报错</button> <button class="chosen" onclick="go(8)">切换 128 种数据条件 →</button></section>'
 }
 
 function setdb(i) {
@@ -883,8 +923,8 @@ function opportunities() {
       ['批量处理工单的开发者', '强制唯一请求号，单独重试漏项', '每百件错配量、每个正确结果的成本', '重试后仍无法对齐'],
       ['负责商家权限的业务团队', '模型提议动作，工具核对角色与门店', '越权放行、正常请求误拦', '出现一次越权放行'],
       ['给业务人员做报表的数据团队', '空日、退款与唯一性用例，失败重写一次', '静默错误、接管量、等候时间', '修复后仍未通过']
-    ]) + '</section><section>' + intro('交互原型　/　批量验收', '你能找出 5 条回复里的两个错误吗？',
-      '模拟一个收到了 5 条动作的任务。每条应有唯一的业务编号 1 至 5。试试数量检查和编号检查的差别，也可以自己编辑下方的动作。') +
+    ]) + '</section><section>' + intro('交互原型　/　批量验收', '返回 5 条，为什么仍有请求漏掉？',
+      '一次提交 5 条请求，返回的动作应分别对应编号 1 至 5。修改下方内容可以比较数量检查和编号检查的结果。') +
     '<label for="payload">动作示例　A 公开答复　B 补验证　C 直达　D 转人工　E 拒绝</label><div class="row"><input id="payload" maxlength="180" value="1A 2C 3B 3D 5E" style="flex:1;min-width:180px" oninput="validateIDs()"><button onclick="el(\'payload\').value=\'1A 2C 3B 4D 5E\';validateIDs()">填入完整编号</button><button onclick="opportunities()">重置</button></div><div id="verdict" aria-live="polite"></div><p>编号完整也只能说明每条输入有对应输出。第 2 条建议直达，还要向权限系统核实角色。</p><button onclick="hid=1;auth=0;go(2)">模拟第 2 条的权限核验 →</button></section><section>' +
     intro('投入决策', '让复核时间和错误损失决定值不值得做', '按默认假设，一万次 Flash 空闲档调用为 22 元，一次业务误操作损失假设为 50 元。这里优先验证风险成本，不能用网页任务分数代替实际自动结案率。') +
     '<button onclick="go(5)">调整经营假设 →</button></section>';
@@ -907,13 +947,87 @@ function validateIDs() {
 }
 
 
+let fixtureMask = 0
+const choices = [
+  ['仅 3 天有首购', '每天都有首购'],
+  ['没有退款', '同一订单退 7 和 11'],
+  ['无失败订单', '加一单失败交易 9,000'],
+  ['商品不重复', '重复一行红色商品'],
+  ['用户未复购', '次日再买两笔'],
+  ['最大金额唯一', '最大金额并列'],
+  ['北区一家领先', '北区两家并列']
+]
+
+function boundaryLab() {
+  const b = D.boundary
+  app.innerHTML = '<section>' + intro('09　/　SQL 边界实验', '有成交、无退款，净额为什么是零？',
+      '固定三组网页首答，改变测试库里的数据。七项条件各有两种状态，共 128 种组合。以下为 SQLite 离线执行记录，切换条件会同步显示同一条 SQL 在不同数据下的结果。') +
+    '<div class="bench"><div class="togglebox"><div class="pair"><b>测试库条件</b><button onclick="resetFixture()">还原</button></div>' +
+    b.factors.map((label, i) => '<label><input type="checkbox" id="bit' + i + '" onchange="setBit(' + i +
+      ',this.checked)" ' + (fixtureMask & (64 >> i) ? 'checked' : '') + '><span>' + label +
+      '<small id="opt' + i + '"></small></span></label>').join('') +
+    '</div><div id="result" aria-live="polite"></div></div></section><section>' +
+    intro('全组合统计　/　事后诊断', '同一条查询，在哪些条件下失效？',
+          '每项条件有 64 对测试库，每对只改变这一项。所有 1,536 个参考结果都经过 Python 与参考 SQL 独立计算并核对。每格按“通过 / 结果错误 / 执行报错”计数，每格共 128 次。') +
+    table(['任务', '普通模式', '深度思考', 'ChatGPT 访客', '改变通过状态的条件'],
+      D.sql.map(([name], i) => ['S' + String(i + 1).padStart(2, '0') + '　' + esc(name),
+        ...['normal', 'deep', 'chat'].map(m => b.counts[m][i].join(' / ')),
+        b.flips.normal[i].map((n, j) => n ? b.factors[j] + ' ' + n + '/64 对' : '').filter(Boolean).join('、') || '无'])) +
+    '<p class="notice">S09 在全部组合中都报错，故通过状态没有变化。收到反馈后，S09 通过 ' + b.repaired[0] +
+    '/128 组，S12 通过 ' + b.repaired[1] + '/128 组。修复结果单列，不覆盖首答。</p>' +
+    '<p>这些条件是观察过原答案后选取的。4,608 次首答执行来自 36 条存档 SQL，无法换算成线上错误率。<a href="sql-grid.csv" download>下载逐库结果 CSV</a>　<a href="https://github.com/yur92607-cloud/deepseek-agent-field-lab/blob/main/BOUNDARIES.md">数据构造与评分规则 ↗</a></p></section>'
+  renderFixture()
+}
+
+function setBit(i, value) {
+  const bit = 64 >> i
+  fixtureMask = value ? fixtureMask | bit : fixtureMask & ~bit
+  renderFixture()
+}
+function resetFixture() {
+  fixtureMask = 0
+  choices.forEach((_, i) => { el('bit' + i).checked = false })
+  renderFixture()
+}
+
+function renderFixture() {
+  choices.forEach((opts, i) => { el('opt' + i).textContent = opts[fixtureMask & (64 >> i) ? 1 : 0] })
+  const q = D.samples[fixtureMask], net = q[4], day = q[12], cum = q[9]
+  const target = net.expected[0][0], result = net.normal[0][0]
+  const ok = target === result, refund = q.orders.reduce((n, r) => n + r[7], 0)
+  const daily = rows => Array.from({length: 7}, (_, i) => rows.find(([d]) => d === i + 1)[1])
+  const actual = daily(day.normal), expected = daily(day.expected)
+  const wrong = actual.filter((n, i) => n !== expected[i]).length
+  const mini = (name, v, style='') => '<div><small>' + name + '</small><strong class="' + style + '">' + v + '</strong></div>'
+  el('result').innerHTML =
+    '<div class="pair"><h3>S04　实收净额</h3><small>F' + fixtureMask.toString(2).padStart(7, '0') + '</small></div>' +
+    '<div class="mini">' + mini('参考净额',target) + mini('普通模式',result,ok ? 'ok' : 'err') +
+    mini('深度思考',net.deep[0][0]) + mini('ChatGPT',net.chat[0][0]) + '</div>' +
+    '<details class="orderdata"><summary>查看本组 ' + q.orders.length + ' 笔订单与 ' +
+    q.orders.reduce((n,r) => n + r[6], 0) + ' 行红色商品记录</summary>' +
+    table(['订单','用户','商家','日期','金额','状态','红商品行','退款额'], q.orders.map(([id,u,m,d,v,ok,red,rf]) =>
+      [id, u, m, d, v, ok ? '成功' : '失败', red, rf])) + '<small>第 1、2 家商户属于北区，第 3、4 家属于南区。仅成功交易计入成交。退款与商品按订单汇总展示。</small></details>' +
+    '<div class="notice"><b>成交 ' + (target + refund) + ' − 退款 ' + refund + ' = ' + target + '　' + flag(ok) + '</b><br>' +
+    (refund ? '有退款时，SUM(v) 返回 18。关闭退款条件，观察同一条查询的结果。' :
+      '退款表为空时，SUM(v) 返回 NULL。普通模式先做减法，再把整个空结果填为 0，连成交金额也被抹掉了。') +
+    '</div><h3>S12　每日首购人数　' + (wrong ? '<span class="err">' + wrong + ' 天多算</span>' : flag(true)) +
+    '</h3><div class="days">' + table(['日',1,2,3,4,5,6,7], [['参考', ...expected],
+      ['普通', ...actual.map((n, i) => n === expected[i] ? n : '<b class="err">' + n + '</b>')],
+      ['修复后', ...daily(day.fixed)]]) +
+    '</div><p>' + (wrong ? '没有首购的日期也会留下日历行。COUNT(*) 把这行算成了 1 人。' :
+      '每一天都有人首购，两个写法在当前数据下恰好一致。') +
+    '修复后仅统计非空用户。</p><details><summary>S09　累计金额为何两次都报错？</summary><p>首答与修复稿分别返回以下错误，在 128 组中均未通过。</p><pre>' +
+    esc(cum.normal) + '\n' + esc(cum.fixed) + '</pre></details><details><summary>S04　对比普通模式与参考 SQL</summary><pre>' +
+    esc(B.normal.SQL.answers[3]) + '</pre><pre>' + esc(D.sql[3][1]) + '</pre></details>'
+}
+
 function method() {
   app.innerHTML = '<section>' + intro('08　/　方法与边界', '从三个开源项目提炼四个工作流', '评估的是网页版在固定批量任务下给出的终答。题本、转录、参考答案和评分脚本已公开。') +
     '<p><a href="https://github.com/yur92607-cloud/Text-To-SQL">智能问数</a> → 业务澄清与执行验证　·　<a href="https://github.com/yur92607-cloud/pm-agent-system-public">PM Agent</a> → 需求和独立评审　·　<a href="https://github.com/yur92607-cloud/ai-radar-agent">AI Radar</a> → 筛选与摘要。第四项为虚构商户平台，不含公司内部政策。</p><h3>提交至观察到终答的批次耗时上界（秒）</h3>' +
     table(['网页', 'SQL', '问数决策', '需求', '评审', '情报', '带政策服务'], models.map(m => [N[m], ...['SQL', 'Gate', 'Plan', 'Check',
       'Radar', 'Shop'
     ].map(k => B[m][k] ? '≤ ' + (B[m][k].ms / 1000).toFixed(3) : '未测')])) +
-    '<p>每批只测一次。含界面、网络、等待检查的开销，尤其思考组 SQL 和 ChatGPT 情报存在较长的检查间隔。不能换算单题延迟，亦不适合做速度排行。</p><h3>怎样解读这些分数</h3><p>DeepSeek 登录，智能搜索关闭，深度思考开关各测一次。ChatGPT 访客默认，千问访客快速。千问盲测出现两个回答，取展示第一条，两条均保留。访客额度受限的两批未补数。</p><p>批次若长度不符，按原序取前 N 项，尾部空缺判错。带题号复测为事后探索。题目间有依赖，仅作问题诊断。12 月 25 日追加复测时网页要求登录，未取得新的回答。没有实测 API 费用、生产完成率或真实工具调用。</p><a href="audit.csv" download>逐题数据 CSV</a><a href="tasks.html">主测题本 ↗</a>　<a href="probes.html">复测题本 ↗</a>　<a href="https://github.com/yur92607-cloud/deepseek-agent-field-lab/blob/main/METHOD.md">技术附录 ↗</a></section>'
+    '<p>每批只测一次。含界面、网络、等待检查的开销，尤其思考组 SQL 和 ChatGPT 情报存在较长的检查间隔。不能换算单题延迟，亦不适合做速度排行。</p><h3>怎样解读这些分数</h3><p>DeepSeek 登录，智能搜索关闭，深度思考开关各测一次。ChatGPT 访客默认，千问访客快速。千问盲测出现两个回答，取展示第一条，两条均保留。访客额度受限的两批未补数。</p><p>批次若长度不符，按原序取前 N 项，尾部空缺判错。带题号复测为事后探索。题目间有依赖，仅作问题诊断。12 月 25 日追加复测时网页要求登录，未取得新的回答。没有实测 API 费用、生产完成率或真实工具调用。</p><a href="audit.csv" download>逐题数据 CSV</a>　<a href="tasks.html">主测题本 ↗</a>　<a href="probes.html">复测题本 ↗</a>　<a href="https://github.com/yur92607-cloud/deepseek-agent-field-lab/blob/main/METHOD.md">技术附录 ↗</a></section>'
 }
 
 function routePage() {

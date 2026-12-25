@@ -4,3 +4,13 @@ __pycache__/
 rerun/
 *.log
 .venv/
+private/
+notes/
+*.docx
+*.doc
+*.pptx
+*.pdf
+!docs/report.pdf
+!docs/local.pdf
+!docs/pilot.pdf
+*.zip

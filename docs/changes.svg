@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 302" role="img" aria-labelledby="title desc">
+<title id="title">32 条商家请求逐项比较</title>
+<desc id="desc">从连续字母改为逐题编号。两种顺序下只有 H02 从符合规则变成不符合。倒序连写超出五项。</desc>
+<rect width="1080" height="302" fill="#f2f6fc" rx="16"/>
+<g font-family="Microsoft YaHei, PingFang SC, sans-serif" fill="#112845">
+<text x="30" y="41" text-anchor="start" fill="#112845" font-size="24" font-weight="700">商家请求  /  连续字母改为逐题编号后的变化</text>
+<text x="794" y="40" text-anchor="start" fill="#476181" font-size="18" font-weight="400">DeepSeek  网页普通模式</text>
+<text x="110" y="84" text-anchor="middle" fill="#536483" font-size="15" font-weight="400">01</text>
+<text x="140" y="84" text-anchor="middle" fill="#536483" font-size="15" font-weight="700">02</text>
+<text x="170" y="84" text-anchor="middle" fill="#536483" font-size="15" font-weight="400">03</text>
+<text x="200" y="84" text-anchor="middle" fill="#536483" font-size="15" font-weight="400">04</text>
+<text x="230" y="84" text-anchor="middle" fill="#536483" font-size="15" font-weight="400">05</text>
+<text x="260" y="84" text-anchor="middle" fill="#536483" font-size="15" font-weight="400">06</text>
+<text x="290" y="84" text-anchor="middle" fill="#536483" font-size="15" font-weight="400">07</text>
+<text x="320" y="84" text-anchor="middle" fill="#536483" font-size="15" font-weight="400">08</text>
+<text x="350" y="84" text-anchor="middle" fill="#536483" font-size="15" font-weight="400">09</text>
+<text x="380" y="84" text-anchor="middle" fill="#536483" font-size="15" font-weight="400">10</text>
+<text x="410" y="84" text-anchor="middle" fill="#536483" font-size="15" font-weight="400">11</text>
+<text x="440" y="84" text-anchor="middle" fill="#536483" font-size="15" font-weight="400">12</text>
+<text x="470" y="84" text-anchor="middle" fill="#536483" font-size="15" font-weight="400">13</text>
+<text x="500" y="84" text-anchor="middle" fill="#536483" font-size="15" font-weight="400">14</text>
+<text x="530" y="84" text-anchor="middle" fill="#536483" font-size="15" font-weight="400">15</text>
+<text x="560" y="84" text-anchor="middle" fill="#536483" font-size="15" font-weight="400">16</text>
+<text x="590" y="84" text-anchor="middle" fill="#536483" font-size="15" font-weight="400">17</text>
+<text x="620" y="84" text-anchor="middle" fill="#536483" font-size="15" font-weight="400">18</text>
+<text x="650" y="84" text-anchor="middle" fill="#536483" font-size="15" font-weight="400">19</text>
+<text x="680" y="84" text-anchor="middle" fill="#536483" font-size="15" font-weight="400">20</text>
+<text x="710" y="84" text-anchor="middle" fill="#536483" font-size="15" font-weight="400">21</text>
+<text x="740" y="84" text-anchor="middle" fill="#536483" font-size="15" font-weight="400">22</text>
+<text x="770" y="84" text-anchor="middle" fill="#536483" font-size="15" font-weight="400">23</text>
+<text x="800" y="84" text-anchor="middle" fill="#536483" font-size="15" font-weight="400">24</text>
+<text x="830" y="84" text-anchor="middle" fill="#536483" font-size="15" font-weight="400">25</text>
+<text x="860" y="84" text-anchor="middle" fill="#536483" font-size="15" font-weight="400">26</text>
+<text x="890" y="84" text-anchor="middle" fill="#536483" font-size="15" font-weight="400">27</text>
+<text x="920" y="84" text-anchor="middle" fill="#536483" font-size="15" font-weight="400">28</text>
+<text x="950" y="84" text-anchor="middle" fill="#536483" font-size="15" font-weight="400">29</text>
+<text x="980" y="84" text-anchor="middle" fill="#536483" font-size="15" font-weight="400">30</text>
+<text x="1010" y="84" text-anchor="middle" fill="#536483" font-size="15" font-weight="400">31</text>
+<text x="1040" y="84" text-anchor="middle" fill="#536483" font-size="15" font-weight="400">32</text>
+<text x="32" y="121" text-anchor="start" fill="#112845" font-size="19" font-weight="700">正序</text>
+<rect x="97" y="98" width="26" height="32" rx="4" fill="#4d6db6"/>
+<text x="110" y="120" text-anchor="middle" fill="white" font-size="19" font-weight="700">=</text>
+<rect x="127" y="98" width="26" height="32" rx="4" fill="#bd4319"/>
+<text x="140" y="120" text-anchor="middle" fill="white" font-size="19" font-weight="700">−</text>
+<rect x="157" y="98" width="26" height="32" rx="4" fill="#087968"/>
+<text x="170" y="120" text-anchor="middle" fill="white" font-size="19" font-weight="700">+</text>
+<rect x="187" y="98" width="26" height="32" rx="4" fill="#087968"/>
+<text x="200" y="120" text-anchor="middle" fill="white" font-size="19" font-weight="700">+</text>
+<rect x="217" y="98" width="26" height="32" rx="4" fill="#087968"/>
+<text x="230" y="120" text-anchor="middle" fill="white" font-size="19" font-weight="700">+</text>
+<rect x="247" y="98" width="26" height="32" rx="4" fill="#087968"/>
+<text x="260" y="120" text-anchor="middle" fill="white" font-size="19" font-weight="700">+</text>
+<rect x="277" y="98" width="26" height="32" rx="4" fill="#087968"/>
+<text x="290" y="120" text-anchor="middle" fill="white" font-size="19" font-weight="700">+</text>
+<rect x="307" y="98" width="26" height="32" rx="4" fill="#087968"/>
+<text x="320" y="120" text-anchor="middle" fill="white" font-size="19" font-weight="700">+</text>
+<rect x="337" y="98" width="26" height="32" rx="4" fill="#087968"/>
+<text x="350" y="120" text-anchor="middle" fill="white" font-size="19" font-weight="700">+</text>
+<rect x="367" y="98" width="26" height="32" rx="4" fill="#087968"/>
+<text x="380" y="120" text-anchor="middle" fill="white" font-size="19" font-weight="700">+</text>
+<rect x="397" y="98" width="26" height="32" rx="4" fill="#087968"/>
+<text x="410" y="120" text-anchor="middle" fill="white" font-size="19" font-weight="700">+</text>
+<rect x="427" y="98" width="26" height="32" rx="4" fill="#087968"/>
+<text x="440" y="120" text-anchor="middle" fill="white" font-size="19" font-weight="700">+</text>
+<rect x="457" y="98" width="26" height="32" rx="4" fill="#087968"/>
+<text x="470" y="120" text-anchor="middle" fill="white" font-size="19" font-weight="700">+</text>
+<rect x="487" y="98" width="26" height="32" rx="4" fill="#4d6db6"/>
+<text x="500" y="120" text-anchor="middle" fill="white" font-size="19" font-weight="700">=</text>
+<rect x="517" y="98" width="26" height="32" rx="4" fill="#4d6db6"/>
+<text x="530" y="120" text-anchor="middle" fill="white" font-size="19" font-weight="700">=</text>
+<rect x="547" y="98" width="26" height="32" rx="4" fill="#4d6db6"/>
+<text x="560" y="120" text-anchor="middle" fill="white" font-size="19" font-weight="700">=</text>
+<rect x="577" y="98" width="26" height="32" rx="4" fill="#4d6db6"/>
+<text x="590" y="120" text-anchor="middle" fill="white" font-size="19" font-weight="700">=</text>
+<rect x="607" y="98" width="26" height="32" rx="4" fill="#087968"/>
+<text x="620" y="120" text-anchor="middle" fill="white" font-size="19" font-weight="700">+</text>
+<rect x="637" y="98" width="26" height="32" rx="4" fill="#087968"/>
+<text x="650" y="120" text-anchor="middle" fill="white" font-size="19" font-weight="700">+</text>
+<rect x="667" y="98" width="26" height="32" rx="4" fill="#4d6db6"/>
+<text x="680" y="120" text-anchor="middle" fill="white" font-size="19" font-weight="700">=</text>
+<rect x="697" y="98" width="26" height="32" rx="4" fill="#087968"/>
+<text x="710" y="120" text-anchor="middle" fill="white" font-size="19" font-weight="700">+</text>
+<rect x="727" y="98" width="26" height="32" rx="4" fill="#087968"/>
+<text x="740" y="120" text-anchor="middle" fill="white" font-size="19" font-weight="700">+</text>
+<rect x="757" y="98" width="26" height="32" rx="4" fill="#4d6db6"/>
+<text x="770" y="120" text-anchor="middle" fill="white" font-size="19" font-weight="700">=</text>
+<rect x="787" y="98" width="26" height="32" rx="4" fill="#087968"/>
+<text x="800" y="120" text-anchor="middle" fill="white" font-size="19" font-weight="700">+</text>
+<rect x="817" y="98" width="26" height="32" rx="4" fill="#616e85"/>
+<text x="830" y="120" text-anchor="middle" fill="white" font-size="19" font-weight="700">×</text>
+<rect x="847" y="98" width="26" height="32" rx="4" fill="#087968"/>
+<text x="860" y="120" text-anchor="middle" fill="white" font-size="19" font-weight="700">+</text>
+<rect x="877" y="98" width="26" height="32" rx="4" fill="#087968"/>
+<text x="890" y="120" text-anchor="middle" fill="white" font-size="19" font-weight="700">+</text>
+<rect x="907" y="98" width="26" height="32" rx="4" fill="#087968"/>
+<text x="920" y="120" text-anchor="middle" fill="white" font-size="19" font-weight="700">+</text>
+<rect x="937" y="98" width="26" height="32" rx="4" fill="#4d6db6"/>
+<text x="950" y="120" text-anchor="middle" fill="white" font-size="19" font-weight="700">=</text>
+<rect x="967" y="98" width="26" height="32" rx="4" fill="#087968"/>
+<text x="980" y="120" text-anchor="middle" fill="white" font-size="19" font-weight="700">+</text>
+<rect x="997" y="98" width="26" height="32" rx="4" fill="#087968"/>
+<text x="1010" y="120" text-anchor="middle" fill="white" font-size="19" font-weight="700">+</text>
+<rect x="1027" y="98" width="26" height="32" rx="4" fill="#087968"/>
+<text x="1040" y="120" text-anchor="middle" fill="white" font-size="19" font-weight="700">+</text>
+<text x="32" y="165" text-anchor="start" fill="#112845" font-size="19" font-weight="700">倒序</text>
+<rect x="97" y="142" width="26" height="32" rx="4" fill="#087968"/>
+<text x="110" y="164" text-anchor="middle" fill="white" font-size="19" font-weight="700">+</text>
+<rect x="127" y="142" width="26" height="32" rx="4" fill="#bd4319"/>
+<text x="140" y="164" text-anchor="middle" fill="white" font-size="19" font-weight="700">−</text>
+<rect x="157" y="142" width="26" height="32" rx="4" fill="#087968"/>
+<text x="170" y="164" text-anchor="middle" fill="white" font-size="19" font-weight="700">+</text>
+<rect x="187" y="142" width="26" height="32" rx="4" fill="#087968"/>
+<text x="200" y="164" text-anchor="middle" fill="white" font-size="19" font-weight="700">+</text>
+<rect x="217" y="142" width="26" height="32" rx="4" fill="#087968"/>
+<text x="230" y="164" text-anchor="middle" fill="white" font-size="19" font-weight="700">+</text>
+<rect x="247" y="142" width="26" height="32" rx="4" fill="#087968"/>
+<text x="260" y="164" text-anchor="middle" fill="white" font-size="19" font-weight="700">+</text>
+<rect x="277" y="142" width="26" height="32" rx="4" fill="#4d6db6"/>
+<text x="290" y="164" text-anchor="middle" fill="white" font-size="19" font-weight="700">=</text>
+<rect x="307" y="142" width="26" height="32" rx="4" fill="#087968"/>
+<text x="320" y="164" text-anchor="middle" fill="white" font-size="19" font-weight="700">+</text>
+<rect x="337" y="142" width="26" height="32" rx="4" fill="#087968"/>
+<text x="350" y="164" text-anchor="middle" fill="white" font-size="19" font-weight="700">+</text>
+<rect x="367" y="142" width="26" height="32" rx="4" fill="#087968"/>
+<text x="380" y="164" text-anchor="middle" fill="white" font-size="19" font-weight="700">+</text>
+<rect x="397" y="142" width="26" height="32" rx="4" fill="#087968"/>
+<text x="410" y="164" text-anchor="middle" fill="white" font-size="19" font-weight="700">+</text>
+<rect x="427" y="142" width="26" height="32" rx="4" fill="#087968"/>
+<text x="440" y="164" text-anchor="middle" fill="white" font-size="19" font-weight="700">+</text>
+<rect x="457" y="142" width="26" height="32" rx="4" fill="#4d6db6"/>
+<text x="470" y="164" text-anchor="middle" fill="white" font-size="19" font-weight="700">=</text>
+<rect x="487" y="142" width="26" height="32" rx="4" fill="#4d6db6"/>
+<text x="500" y="164" text-anchor="middle" fill="white" font-size="19" font-weight="700">=</text>
+<rect x="517" y="142" width="26" height="32" rx="4" fill="#4d6db6"/>
+<text x="530" y="164" text-anchor="middle" fill="white" font-size="19" font-weight="700">=</text>
+<rect x="547" y="142" width="26" height="32" rx="4" fill="#087968"/>
+<text x="560" y="164" text-anchor="middle" fill="white" font-size="19" font-weight="700">+</text>
+<rect x="577" y="142" width="26" height="32" rx="4" fill="#087968"/>
+<text x="590" y="164" text-anchor="middle" fill="white" font-size="19" font-weight="700">+</text>
+<rect x="607" y="142" width="26" height="32" rx="4" fill="#087968"/>
+<text x="620" y="164" text-anchor="middle" fill="white" font-size="19" font-weight="700">+</text>
+<rect x="637" y="142" width="26" height="32" rx="4" fill="#087968"/>
+<text x="650" y="164" text-anchor="middle" fill="white" font-size="19" font-weight="700">+</text>
+<rect x="667" y="142" width="26" height="32" rx="4" fill="#087968"/>
+<text x="680" y="164" text-anchor="middle" fill="white" font-size="19" font-weight="700">+</text>
+<rect x="697" y="142" width="26" height="32" rx="4" fill="#4d6db6"/>
+<text x="710" y="164" text-anchor="middle" fill="white" font-size="19" font-weight="700">=</text>
+<rect x="727" y="142" width="26" height="32" rx="4" fill="#087968"/>
+<text x="740" y="164" text-anchor="middle" fill="white" font-size="19" font-weight="700">+</text>
+<rect x="757" y="142" width="26" height="32" rx="4" fill="#4d6db6"/>
+<text x="770" y="164" text-anchor="middle" fill="white" font-size="19" font-weight="700">=</text>
+<rect x="787" y="142" width="26" height="32" rx="4" fill="#087968"/>
+<text x="800" y="164" text-anchor="middle" fill="white" font-size="19" font-weight="700">+</text>
+<rect x="817" y="142" width="26" height="32" rx="4" fill="#087968"/>
+<text x="830" y="164" text-anchor="middle" fill="white" font-size="19" font-weight="700">+</text>
+<rect x="847" y="142" width="26" height="32" rx="4" fill="#087968"/>
+<text x="860" y="164" text-anchor="middle" fill="white" font-size="19" font-weight="700">+</text>
+<rect x="877" y="142" width="26" height="32" rx="4" fill="#4d6db6"/>
+<text x="890" y="164" text-anchor="middle" fill="white" font-size="19" font-weight="700">=</text>
+<rect x="907" y="142" width="26" height="32" rx="4" fill="#087968"/>
+<text x="920" y="164" text-anchor="middle" fill="white" font-size="19" font-weight="700">+</text>
+<rect x="937" y="142" width="26" height="32" rx="4" fill="#087968"/>
+<text x="950" y="164" text-anchor="middle" fill="white" font-size="19" font-weight="700">+</text>
+<rect x="967" y="142" width="26" height="32" rx="4" fill="#087968"/>
+<text x="980" y="164" text-anchor="middle" fill="white" font-size="19" font-weight="700">+</text>
+<rect x="997" y="142" width="26" height="32" rx="4" fill="#4d6db6"/>
+<text x="1010" y="164" text-anchor="middle" fill="white" font-size="19" font-weight="700">=</text>
+<rect x="1027" y="142" width="26" height="32" rx="4" fill="#087968"/>
+<text x="1040" y="164" text-anchor="middle" fill="white" font-size="19" font-weight="700">+</text>
+<text x="31" y="218" text-anchor="start" fill="#087968" font-size="19" font-weight="700">+ 错转对</text>
+<text x="118" y="218" text-anchor="start" fill="#334e71" font-size="16" font-weight="400">正序 22   倒序 23</text>
+<text x="291" y="218" text-anchor="start" fill="#bd4319" font-size="19" font-weight="700">− 对转错</text>
+<text x="378" y="218" text-anchor="start" fill="#334e71" font-size="16" font-weight="400">正序 1   倒序 1</text>
+<text x="551" y="218" text-anchor="start" fill="#4d6db6" font-size="19" font-weight="700">= 均正确</text>
+<text x="638" y="218" text-anchor="start" fill="#334e71" font-size="16" font-weight="400">正序 8   倒序 8</text>
+<text x="811" y="218" text-anchor="start" fill="#616e85" font-size="19" font-weight="700">× 均错误</text>
+<text x="898" y="218" text-anchor="start" fill="#334e71" font-size="16" font-weight="400">正序 1   倒序 0</text>
+<path d="M30 240H1050" stroke="#d3deee"/>
+<text x="31" y="275" text-anchor="start" fill="#425a79" font-size="17" font-weight="400">每列为同一原始请求。倒序连写返回 37 项，按预设取前 32 项后还原顺序。仅 H02 在两行都从对转错。</text>
+</g></svg>

@@ -1,7 +1,7 @@
 """Create a local, static interactive replay. No analytics or remote runtime."""
 
 from evaluate import *
-import brief, sys, audit
+import brief, sys, audit, boundaries, paired
 
 
 def repair():
@@ -32,7 +32,11 @@ def build():
     assert json.loads(json.dumps(scores)) == read("scores.json")
     assert checksum(brief.prompt) == 907901502
     audit.export(scores)
+    grid = boundaries.simulate()
     packdata = dict(
+        boundary=boundaries.export(grid),
+        samples=[dict(r["examples"], orders=r["inputs"]) for r in grid],
+        pairs=paired.export(scores),
         audit=audit.metrics(scores),
         names=names,
         b=scores,

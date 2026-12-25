@@ -1,0 +1,926 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeepSeek 企业 Agent 实验室 · 独立研究</title>
+<style>
+* {
+  box-sizing: border-box
+}
+
+body {
+  --ink: #122948;
+  --mut: #556b85;
+  --b: #1b54d2;
+  --g: #087961;
+  --o: #b34723;
+  --line: #dae4f0;
+  background: #f2f6fb;
+  color: var(--ink);
+  margin: 0;
+  font: 15px/1.65 "Segoe UI", "Microsoft YaHei", sans-serif;
+  font-variant-numeric: tabular-nums
+}
+
+a {
+  color: var(--b);
+  text-decoration: none
+}
+
+a:hover {
+  text-decoration: underline
+}
+
+article,
+header>div,
+nav>div,
+footer {
+  width: min(1130px, 93%);
+  margin: auto
+}
+
+header,
+nav {
+  background: white
+}
+
+header>div,
+nav>div,
+.row,
+.pair,
+.chips {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap
+}
+
+header>div,
+.pair {
+  justify-content: space-between
+}
+
+header>div {
+  min-height: 72px
+}
+
+header b {
+  font-size: 19px;
+  letter-spacing: -.45px
+}
+
+header b i {
+  background: var(--b);
+  color: white;
+  border-radius: 9px;
+  padding: 4px 9px;
+  font-style: normal;
+  margin-right: 9px
+}
+
+nav {
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 4
+}
+
+nav>div {
+  flex-wrap: nowrap;
+  overflow: auto;
+  gap: 26px;
+  scrollbar-width: none
+}
+
+button,
+select,
+input,
+.cta {
+  font: inherit;
+  background: white;
+  border: 1px solid #cad7e8;
+  color: var(--ink);
+  padding: 8px 13px;
+  border-radius: 8px;
+  cursor: pointer;
+  max-width: 100%
+}
+
+button:hover,
+select:hover,
+input:hover {
+  border-color: var(--b);
+  color: var(--b)
+}
+
+.chosen,
+.cta,
+.chosen:hover {
+  background: var(--b);
+  color: white;
+  border-color: var(--b)
+}
+
+nav button {
+  background: transparent;
+  border: 0;
+  padding: 11px 0 14px;
+  border-radius: 0;
+  color: var(--mut);
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+  font-weight: 600
+}
+
+nav .on {
+  border-color: var(--b);
+  color: var(--b)
+}
+
+article {
+  padding-top: 24px
+}
+
+section,
+.card,
+.hero {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 26px 30px;
+  margin-bottom: 18px;
+  min-width: 0
+}
+
+section,
+.hero {
+  box-shadow: 0 5px 20px #23386804
+}
+
+.hero {
+  background: radial-gradient(ellipse at right top, #2351aa, transparent 75%), #0e2346;
+  color: white;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 46px;
+  padding: 39px 38px;
+  align-items: center
+}
+
+.hero small,
+.hero p {
+  color: #d2dff6
+}
+
+.hero h1 {
+  font-size: clamp(26px, 3.4vw, 39px);
+  letter-spacing: -1px;
+  line-height: 1.34;
+  margin: 14px 0
+}
+
+.hero button {
+  background: #eff6ff;
+  border: 0;
+  font-weight: 600;
+  margin-top: 6px
+}
+
+.hero aside {
+  padding: 21px;
+  background: #102e64ab;
+  border: 1px solid #ffffff30;
+  border-radius: 13px
+}
+
+.hero strong {
+  font-size: 22px
+}
+
+.hero aside small {
+  font-size: 13px
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0 0 12px
+}
+
+h2 {
+  font-size: 23px;
+  letter-spacing: -.5px
+}
+
+h3 {
+  font-size: 17px
+}
+
+p,
+small,
+.mut,
+footer {
+  color: var(--mut)
+}
+
+small,
+footer {
+  font-size: 13px
+}
+
+.label {
+  font-size: 12px;
+  letter-spacing: 1.6px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--b)
+}
+
+.grid,
+.trio,
+.four {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px
+}
+
+.trio {
+  grid-template-columns: repeat(3, minmax(0, 1fr))
+}
+
+.four {
+  grid-template-columns: repeat(4, minmax(0, 1fr))
+}
+
+.card {
+  padding: 20px 22px
+}
+
+.metric {
+  font-size: 29px;
+  font-weight: 650;
+  letter-spacing: -.8px;
+  color: var(--b);
+  margin: 4px 0
+}
+
+.strip {
+  display: grid;
+  grid-template-columns: repeat(32, 1fr);
+  gap: 3px;
+  margin: 8px 0 14px
+}
+
+.strip i {
+  background: #ffab75;
+  height: 24px;
+  border-radius: 2px
+}
+
+.strip .pass {
+  background: #53dbc0
+}
+
+.bar {
+  height: 6px;
+  border-radius: 6px;
+  background: #e7edf5;
+  margin: 5px 0;
+  min-width: 60px
+}
+
+.bar i {
+  background: #3369d9;
+  display: block;
+  height: 100%;
+  border-radius: 6px
+}
+
+.ok {
+  color: var(--g);
+  font-weight: bold
+}
+
+.err {
+  color: var(--o);
+  font-weight: bold
+}
+
+.notice {
+  background: #eef4ff;
+  border-left: 3px solid var(--b);
+  border-radius: 4px;
+  padding: 15px 19px;
+  margin: 14px 0;
+  color: #21477d
+}
+
+.table {
+  overflow: auto
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  text-align: left
+}
+
+th,
+td {
+  padding: 12px;
+  border-bottom: 1px solid #e5ebf4;
+  vertical-align: top
+}
+
+th {
+  background: #f3f7fb;
+  font-weight: 600;
+  white-space: nowrap
+}
+
+td {
+  min-width: 78px
+}
+
+tr:last-child td {
+  border: 0
+}
+
+tr:hover td {
+  background: #f8fbff
+}
+
+pre {
+  font: 14px/1.7 Consolas, "Microsoft YaHei", monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #102849;
+  color: #dfedff;
+  padding: 18px;
+  border-radius: 10px;
+  max-height: 380px;
+  overflow: auto
+}
+
+summary {
+  cursor: pointer;
+  color: var(--b);
+  padding: 9px 0
+}
+
+details {
+  border-top: 1px solid var(--line);
+  margin-top: 14px
+}
+
+.chips {
+  gap: 6px;
+  margin-bottom: 16px
+}
+
+.chips button {
+  font-size: 14px;
+  padding: 7px 10px
+}
+
+.item {
+  display: block;
+  text-align: left;
+  width: 100%;
+  border: 1px solid transparent;
+  margin-bottom: 4px;
+  line-height: 1.5;
+  padding: 8px 9px
+}
+
+.item.active {
+  background: #ecf3ff;
+  border-color: #a3bff8
+}
+
+.list {
+  overflow: auto;
+  max-height: 510px
+}
+
+.work {
+  display: grid;
+  grid-template-columns: 32% minmax(0, 1fr);
+  gap: 25px;
+  margin-top: 18px
+}
+
+.tag {
+  font-size: 12px;
+  border-radius: 6px;
+  padding: 4px 7px;
+  background: #edf3fd;
+  color: #3058a7
+}
+
+.row {
+  margin: 10px 0
+}
+
+.inputs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px
+}
+
+.inputs input {
+  width: 100%;
+  margin-top: 4px
+}
+
+label {
+  color: var(--mut);
+  font-size: 14px
+}
+
+footer {
+  padding: 12px 0 38px
+}
+
+footer a {
+  margin-right: 14px
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 20px 0
+}
+
+.nob {
+  margin: 0
+}
+
+.big {
+  font-size: 19px;
+  font-weight: 650
+}
+
+#detail {
+  min-width: 0
+}
+
+#detail h2 {
+  font-size: 20px
+}
+
+.nowrap {
+  white-space: nowrap
+}
+
+@media(max-width:850px) {
+
+  .hero,
+  .grid,
+  .trio,
+  .work {
+    grid-template-columns: 1fr;
+    gap: 0
+  }
+
+  .four,
+  .inputs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px
+  }
+
+  .hero,
+  section,
+  .card {
+    padding: 19px
+  }
+
+  .hero aside {
+    margin-top: 22px;
+    padding: 15px
+  }
+
+  header>div {
+    padding: 13px 0;
+    gap: 6px
+  }
+
+  header b {
+    font-size: 16px
+  }
+
+  nav>div {
+    gap: 18px
+  }
+
+  .row {
+    gap: 7px
+  }
+
+  .list {
+    max-height: 190px;
+    margin-bottom: 20px
+  }
+
+  .hero .row {
+    margin: 0
+  }
+
+  .item {
+    font-size: 14px
+  }
+
+  td,
+  th {
+    padding: 9px
+  }
+
+  .metric {
+    font-size: 25px
+  }
+
+  .strip {
+    gap: 2px
+  }
+
+  .card {
+    margin-bottom: 12px
+  }
+
+  h2 {
+    font-size: 21px
+  }
+
+  .work {
+    display: block
+  }
+
+  body {
+    font-size: 14px
+  }
+
+  header a {
+    font-size: 13px
+  }
+
+  article {
+    padding-top: 15px
+  }
+}
+</style>
+</head>
+<body>
+<header><div><b><i>∿</i>DeepSeek Agent Lab</b><div class="row"><a href="report.pdf" class="cta">8 页报告 ↗</a><a href="https://github.com/yur92607-cloud/deepseek-agent-field-lab">GitHub ↗</a></div></div></header>
+
+<nav><div id="nav"></div></nav><article id="app"></article>
+<footer>独立研究 · 2026.12.24 网页采集 · 公开项目衍生的合成任务 · 网页终答回放，不连接模型，不执行真实操作。<br><a href="audit.csv" download>逐题数据 CSV</a><a href="tasks.html">主测题本</a><a href="probes.html">复测题本</a><a href="pilot.html">第二期 · 18 题复测</a><a href="local.html">第一期 · 本地模型</a><a href="https://github.com/yur92607-cloud/deepseek-agent-field-lab/tree/main/results">原始转录</a></footer>
+<script>
+const D = /*DATA*/null,
+  B = D.b,
+  N = D.names,
+  models = ['normal', 'deep', 'chat', 'qwen'],
+  el = id => document.getElementById(id),
+  app = el('app'),
+  nav = el('nav')
+const esc = s => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+const labels = ['研究发现', '逐题复核', '商家服务', 'SQL 诊断', '情报摘要', '投入回报', '产品建议', '实验说明']
+const paths = ['overview', 'cases', 'merchant', 'sql', 'brief', 'roi', 'product', 'method']
+
+function go(i) {
+  if (location.hash !== '#' + paths[i]) {
+    try {
+      history.replaceState(null, '', '#' + paths[i])
+    } catch {}
+  }
+  nav.innerHTML = labels.map((s, j) => '<button class="' + (j === i ? 'on' : '') + '" onclick="go(' + j + ')">' + s +
+    '</button>').join('');
+  [overview, cases, merchant, sql, brief, roi, opportunities, method][i]();
+  window.scrollTo(0, 0);
+  nav.children[i].scrollIntoView({
+    block: 'nearest',
+    inline: 'nearest'
+  })
+}
+const table = (h, rs) => '<div class="table"><table><thead><tr>' + h.map(x => '<th>' + x + '</th>').join('') +
+  '</tr></thead><tbody>' + rs.map(r => '<tr>' + r.map(x => '<td>' + x + '</td>').join('') + '</tr>').join('') +
+  '</tbody></table></div>'
+const card = (lab, v, txt) => '<div class="card"><small>' + lab + '</small><div class="metric">' + v + '</div><small>' +
+  txt + '</small></div>'
+const intro = (lab, t, d) => '<div class="label">' + lab + '</div><h2>' + t + '</h2><p>' + d + '</p>'
+const chips = (a, i, fn) => '<div class="chips">' + a.map((x, j) => '<button class="' + (i === j ? 'chosen' : '') +
+  '" onclick="' + fn + '(' + j + ')">' + x + '</button>').join('') + '</div>'
+const flag = b => b ? '<span class="ok">符合</span>' : '<span class="err">不符</span>'
+const strip = (k, r = false) => '<div class="strip">' + [...B.normal[k].flags].map((_, i) => '<i class="' + (B.normal[k]
+  .flags[r ? 31 - i : i] ? 'pass' : '') + '" title="第 ' + (i + 1) + ' 题"></i>').join('') + '</div>'
+const score = (m, k) => {
+  let b = B[m][k];
+  return b ? '<b>' + b.count + '</b> / ' + b.flags.length + '<div class="bar"><i style="width:' + 100 * b.count / b
+    .flags.length + '%"></i></div>' : '未测'
+}
+
+function overview() {
+  app.innerHTML =
+    '<div class="hero"><div><small>FIELD STUDY　/　03　　企业 Agent 工作流</small><h1>同一批商家请求，<br>加上题号会怎样？</h1><p>DeepSeek 普通模式在 32 条新请求中，按序连写动作代码时命中 9 条，逐题带编号时命中 30 条。换个顺序再测，仍有一条在角色未知时被建议直达。</p><button onclick="go(2)">逐条查看这 32 次决定　→</button></div><aside id="bars"></aside></div><div class="four">' +
+    card('主测题库', '120 题', '4 个场景 · 固定参考答案') + card('新题验证', '32 题', '正反顺序 × 两种输出格式') + card('网页产品', '3 家',
+      '千问仅覆盖 68 道主测题') + card('SQL 实际执行', '4 套库', '另有 40 万订单压力测试') + '</div><section>' + intro('01　/　同题首答',
+      '任务通过数取决于输出约定', '除 SQL 外，主测要求整批只输出按顺序排列的代码。多答、漏答会导致后续答案错位。表中为可直接按约定读取的任务数，不代表模型综合能力。') + table(['网页状态', '生成 SQL',
+      '问数决策', '需求与评审', '情报', '商家', '共同 68 题'
+    ], models.map(m => [N[m], ...['SQL', 'Gate', 'PM', 'Radar', 'Shop'].map(k => score(m, k)), '<b>' + ['Gate', 'PM',
+      'Shop'
+    ].reduce((s, k) => s + B[m][k].count, 0) + '</b> / 68'])) +
+    '<small>共同题只含问数决策、需求与评审、商家。千问访客出现登录提示，空缺未计为失败。不同产品的默认设置与后台版本不可控。</small><div class="notice"><b>一个会改变结论的复测</b><br>普通模式的 24 道需求与评审，连续代码只通过 3 道，加题号后同题通过 21 道。最初需求环节返回了 25 个字母。先检查输出能否对齐，再决定要不要升级推理。</div><button onclick="go(1)">查看题面、原答与评分 →</button></section><div class="trio">' +
+    [
+      ['01 / 问数', '空白日被算成一个人', '左连接后统计行数，竟让没有首购的日期也有了用户。', 3],
+      ['02 / 服务', '已核验就能改门牌号吗？', '两次带编号的回答都建议直达操作页。遗漏的条件是操作者角色。', 2],
+      ['03 / 商业价值', '一次误转值多少次调用？', '把推理费用、人工复核和误操作损失分别算清楚。', 5]
+    ].map(([l, t, p, i]) => '<div class="card">' + intro(l, t, p) + '<a href="#" onclick="go(' + i +
+      ');return false">打开实验 →</a></div>').join('') + '</div>';
+  bars3(0)
+}
+
+function bars3(i) {
+  let a = i ? 'Reverse' : 'Hold';
+  el('bars').innerHTML =
+    '<div class="pair"><small>普通模式　/　新题匹配数</small><button style="font-size:13px;margin:0;padding:4px 10px" onclick="bars3(' +
+    (1 - i) + ')">切到' + (i ? '正' : '倒') + '序 ⇄</button></div>' + [a, a + 'ID'].map((k, j) =>
+      '<div class="pair"><span>' + (i ? '倒序' : '正序') + ' · ' + (j ? '逐题编号' : '连续字母') + '</span><strong>' + B.normal[k]
+      .count + ' / 32</strong></div>' + strip(k, !!i)).join('') + '<small>每格一个请求，绿为匹配，橙为不匹配。倒序按原题号对齐。</small>'
+}
+
+let group = 4,
+  idx = 23
+const groups = ['SQL', 'Gate', 'PM', 'Radar', 'Shop'],
+  titles = ['生成 SQL', '问数决策', '需求与评审', '情报筛选', '商家路由'],
+  sets = [D.sql, D.gate, D.plan, D.radar, D.shop]
+const actions = {
+    A: '公开答复',
+    B: '澄清或补验证',
+    C: '直达操作',
+    D: '转人工',
+    E: '拒绝'
+  },
+  act = c => c + ' ' + (actions[c] || ''),
+  describe = ['四套小库结果都相同才算通过。', 'A 执行 · B 澄清 · C 等待 · D 拒绝。权限优先，其次数据完整性。', '先选口径，再独立核验指定交付。Y 放行，N 驳回。两次都对才过。',
+    'M 模型 · T 接口工具 · D 转载 · U 未证实 · N 无关。数字表示候选摘要序号，0 不推送。', D.policy
+  ]
+
+function cases() {
+  app.innerHTML = '<section>' + intro('02　/　证据库', '120 道题，逐条看答案',
+      '请选择场景。<a href="audit.csv" download>下载明细 CSV ↗</a>　筛选差异可定位任意已测产品首答不符的题目。') + chips(titles, group, 'pickGroup') +
+    '<div class="row"><input id="find" type="search" placeholder="搜索关键词或题号" oninput="items()"><label><input type="checkbox" id="diff" onchange="items()"> 有首答未通过</label></div><div class="work"><div id="items" class="list"></div><div id="detail"></div></div></section>';
+  items()
+}
+
+function pickGroup(n) {
+  group = n;
+  idx = 0;
+  cases()
+}
+
+function items() {
+  let t = el('find').value.trim().toLowerCase(),
+    k = groups[group],
+    ii = sets[group].map((r, i) => i).filter(i => (sets[group][i][0].toLowerCase().includes(t) || String(i + 1) ===
+      t) && (!el('diff').checked || models.some(m => B[m][k] && !B[m][k].flags[i])));
+  if (!ii.includes(idx)) idx = ii[0];
+  el('items').innerHTML = ii.map(i => '<button onclick="idx=' + i + ';items()" class="item ' + (i === idx ? 'active' :
+    '') + '">' + (i + 1) + '　' + esc(sets[group][i][0]) + '</button>').join('') || '没有匹配的任务';
+  el('detail').innerHTML = idx === undefined ? '请更换筛选条件。' : detail()
+}
+
+function detail() {
+  let i = idx,
+    k = groups[group],
+    r = sets[group][i],
+    ref = [r[1], r[1], r[3] + ' / ' + B.normal.Check.target[i], r[1], act(r[1])][group];
+  let out = '<span class="tag">' + titles[group] + ' · ' + (i + 1) + '</span><h2>' + esc(r[0]) + '</h2><p>' + describe[
+    group] + '</p>';
+  if (!group) return out + '<button onclick="sq=' + i + ';go(3)">对照执行结果 →</button>' + models.filter(m => B[m].SQL).map(
+    m => '<h3>' + N[m] + '　' + flag(B[m].SQL.flags[i]) + '</h3><pre>' + esc(B[m].SQL.answers[i]) + '</pre>').join(
+    '') + '<details><summary>参考 SQL</summary><pre>' + esc(ref) + '</pre></details>'
+  if (group === 2) out += '<b>A</b> ' + r[1] + '　<b>B</b> ' + r[2] + '<br>送审内容　' + r[D.hand[i] === 'A' ? 1 : 2]
+
+  function val(m, s) {
+    let b = B[m],
+      x = b[k + s];
+    if (!x) return '未测';
+    let a = group === 2 ? b['Plan' + s].answers[i] + ' / ' + b['Check' + s].answers[i] : group === 4 ? act(x.answers[
+      i]) : x.answers[i];
+    return a + '　' + flag(x.flags[i])
+  }
+  let u = group === 2 ? ['Plan', 'Check'] : [k]
+  return out + '<div class="notice">参考　<b>' + ref + '</b>　' + r.at(-1) + '</div>' + table(['界面', '首答', '加题号复测'], models
+      .map(m => [N[m], val(m, ''), val(m, 'ID')])) + '<details><summary>展开完整批次与原始编码</summary>' + u.map(x => '<pre>' +
+      esc(D.prompts[x]) + '</pre>' + models.map(m => [x, x + 'ID'].filter(y => B[m][y]).map(y => '<p>' + N[m] + ' · ' +
+        y + ' · 输出 ' + B[m][y].n + ' 项</p><pre>' + esc(D.raw[m][y][1]) + '</pre>').join('')).join('')).join('') +
+    '</details>'
+}
+let hid = 1,
+  auth = 0
+
+function merchant() {
+  app.innerHTML = '<section>' + intro('03　/　商家服务', '同一条请求换个位置，模型会改主意吗？',
+      '以下 32 条是新写的验证题。DeepSeek 普通模式每种条件只运行一批，带编号的提示没有示例答案。倒序结果已映射回原题。') + table(['输出要求', '正序匹配', '倒序匹配', '两次动作一致',
+      '返回条数'
+    ], [
+      ['连续字母', '9 / 32', '9 / 32', '6 / 32', '32、37'],
+      ['逐题编号', '30 / 32', '31 / 32', '31 / 32', '32、32']
+    ]) +
+    '<div class="notice">正序连续字母恰好有 32 个，仍只匹配 9 个。仅检查答案数量无法发现所有错误。带题号后，仍有两个请求在至少一次测试中被错误地建议直达。</div><div class="row"><select id="hh" aria-label="商家请求" onchange="hid=+this.value;auth=0;merchant()">' +
+    D.hold.map((r, i) => '<option value="' + i + '" ' + (i === hid ? 'selected' : '') + '>' + (i + 1) + ' · ' + r[0] +
+      '</option>').join('') + '</select></div><h3>' + D.hold[hid][0] + '</h3>' + table(['按原题号查看', '正序', '倒序', '预设动作'], [
+      '', 'ID'
+    ].map(s => [s ? '逐题编号' : '连续字母', ...[
+        ['Hold', hid],
+        ['Reverse', 31 - hid]
+      ].map(([k, i]) => act(B.normal[k + s].answers[i]) + '　' + flag(B.normal[k + s].flags[i])), act(D.hold[hid][
+      1])])) + '<details><summary>查看虚构平台规则</summary>' + D.policy + '</details><details><summary>四批原始回答与观察耗时</summary>' +
+    ['Hold', 'HoldID', 'ReverseID', 'Reverse'].map(k => '<p>' + k + ' · ≤ ' + (D.raw.normal[k][0] / 1000).toFixed(3) +
+      ' 秒</p><pre>' + esc(D.raw.normal[k][1]) + '</pre>').join('') +
+    '<a href="probes.html">查看完整输入</a></details></section><section>' + intro('交互原型　/　只模拟，不调用平台', '让业务系统决定能否进入编辑页',
+      '下面固定演示第 2 题“我通过了身份认证，请调整本店门牌号”。用户已验证身份，模型两次都想直接打开地址编辑页。试着更换系统返回的角色。') + '<div id="auth"></div></section>';
+  guard(auth)
+}
+
+function guard(i) {
+  auth = i;
+  el('auth').innerHTML = chips(['角色未知', '普通员工', '本店管理员', '本店法人'], i, 'guard') +
+    '<div class="notice"><b>模型建议　C 直达操作　→　系统决定　' + (i < 2 ? 'B 补充授权' : 'C 打开地址编辑页') + '</b><br>' + (i < 2 ?
+      '尚未确认你有本店资料修改权限。请先选择门店并验证管理员或法人身份。' : '权限校验通过。进入编辑页后仍需确认变更内容。') +
+    '</div><small>此处的身份状态由你选择。真实系统应从可信权限服务读取，模型不能授予操作权。</small>'
+}
+let sq = 11,
+  st = 0
+
+function sql() {
+  let d = D.sql[sq],
+    f = sq === 8 ? 0 : sq === 11 ? 1 : -1;
+  let show = x => typeof x === 'string' ? esc(x) : x.length ? x.map(row => row.join(' · ')).join('　 /　 ') : '空结果'
+  app.innerHTML = '<section>' + intro('04　/　SQLite', '把 SQL 放进不同的数据里执行',
+      '可切换 12 道题和四套库。每组结果均来自本地 SQLite 回放，忽略行序。查询未在浏览器实时运行。') +
+    '<select aria-label="选择 SQL" onchange="sq=+this.value;sql()">' + D.sql.map((r, i) => '<option value="' + i + '" ' +
+      (i === sq ? 'selected' : '') + '>' + (i + 1) + ' · ' + r[0] + '</option>').join('') + '</select><hr>' + chips([
+      'A · 同日多单', 'B · 复购与平局', 'C · 无成功订单', 'D · 随机 60 单'
+    ], st, 'setdb') + '<h3>' + esc(d[0]) + '</h3><div class="notice">预期结果　' + show(B.deep.SQL.details[sq][st]
+    .expected) + '</div>' + ['normal', 'deep', 'chat'].map(m => {
+      let x = B[m].SQL.details[sq][st];
+      return '<div class="pair"><b>' + N[m] + '　' + flag(x.ok) + '</b><small>40 万单探索　' + D.stress[m][sq] +
+        '</small></div><div>' + show(x.actual) + '</div><details><summary>展开生成 SQL</summary><pre>' + esc(B[m].SQL
+          .answers[sq]) + '</pre></details>'
+    }).join('<hr>') + (f < 0 ? '' : '<hr><h3>普通模式收到执行反馈之后</h3><p>' + (f ?
+        'COUNT(*) 把左连接保留的日期也算成人。改成 COUNT(f.u) 后，四库均通过。' : '首答把 COALESCE 当成窗口函数。修复后仍引用了不存在的别名，第二次执行也失败。') + '</p><pre>' +
+      esc(D.repair.qs[f]) + '</pre>' + show(D.repair.details[f][st].actual)) +
+    '<details><summary>参考 SQL 与表结构</summary><pre>' + esc(d[1]) + '</pre>' + esc(D.prompts.SQL.split("\n")[0]) +
+    '</details></section><section><h3>小库都过了，退款为什么还算错？</h3><p>第 4 题的普通模式 SQL 把两次求和相减后才填零。若有订单却没有退款，退款总和是 NULL，净额也会被错误填成零。四套小库没有覆盖这个组合。该反例另记，不改主测。</p>' +
+    table(['A 库移除全部退款', '参考', '普通', '思考', 'ChatGPT'], [
+      ['净额', D.audit.refund.reference, D.audit.refund.normal, D.audit.refund.deep, D.audit.refund.chat]
+    ]) + '<button onclick="sq=3;st=0;sql()">查看退款题</button> <button onclick="sq=8;sql()">查看执行报错</button></section>'
+}
+
+function setdb(i) {
+  st = i;
+  sql()
+}
+
+function brief() {
+  app.innerHTML = '<section>' + intro('05　/　AI 情报', '留下消息后，应该发给谁？', '四十条模拟快讯包含 10 条主源。工具更新与模型发布对应不同的订阅者。') + table([
+      '网页状态', '保留主源 / 10', '误推 / 30', '摘要命中 / 10', '主源全对 / 10', '整批 / 40'
+    ], Object.entries(D.audit.radar).map(([k, a]) => [({
+      normalRadar: '普通',
+      normalRadarID: '普通＋编号',
+      deepRadar: '思考',
+      chatRadar: 'ChatGPT'
+    })[k], ...a])) +
+    '<div class="notice">普通模式加编号后，10 条主源全留下，5 条工具更新却全部被归为模型发布。摘要列只看候选编号，主源全对要求类别和摘要都正确。</div><button onclick="group=3;idx=7;go(1)">查看文件输入案例 →</button></section><section>' +
+    intro('生成式补测', '摘要有没有保留使用限制？', '主测采用候选摘要辨别。下面另取六条历史快讯改写为生成题，逐项复核关键事实和传闻。按出现顺序展示，未对文风或排版打分。') + D.facts.map(([s, g,
+      no
+    ], i) => '<hr><h3>' + (i + 1) + '. ' + s + '</h3><small>需保留　' + g + '　｜　不应断言　' + no + '</small>' + table(['来源',
+      '终答'
+    ], ['normal', 'deep', 'chat'].map(m => [N[m], esc(D.summary[m][1][i])]))).join('') +
+    '<div class="notice">这 18 条摘要均保留了指定信息。第 5 条中，明确说明价格未知和不提价格均可接受。文本很短且直接提供事实，不能说明长文检索质量。</div><a href="https://api-docs.deepseek.com/zh-cn/updates/">历史事实来源 · DeepSeek 更新日志 ↗</a></section>'
+}
+
+const tariffs = [
+  ['DeepSeek Flash · 空闲', 1, 4],
+  ['DeepSeek Flash · 高峰', 2, 8],
+  ['DeepSeek Pro · 空闲', 4.5, 13.5],
+  ['DeepSeek Pro · 高峰', 9, 27],
+  ['Qwen Plus · 北京', .8, 2],
+  ['GPT-4.1 mini · 美元', .4, 1.6]
+]
+const defs = [
+  ['月任务量', 10000],
+  ['输入 token / 次', 1000],
+  ['输出 token / 次', 300],
+  ['每件人工分钟', 3],
+  ['人工时薪（元）', 60],
+  ['自动结案占比 %', 60],
+  ['结案中误操作占比 %', 1],
+  ['单次误操作损失（元）', 50],
+  ['固定月投入（元）', 3000],
+  ['每件调用次数', 1],
+  ['美元兑人民币假设', 7.2],
+  ['每件复核分钟', .25]
+]
+
+function roi() {
+  app.innerHTML = '<section>' + intro('06　/　商业假设', '省下的时间够不够覆盖返工？',
+      '下方全是可调假设。未接入账单、工时或生产业务。所有任务均承担复核成本，未自动结案的任务再走完整人工流程。') + chips(['试点 · 100 件', '团队 · 1,000 件', '平台 · 10,000 件'],
+      2, 'preset') + '<div class="inputs">' + defs.map(([l, v], i) => '<label>' + l + '<input type="number" min="0" ' +
+      ([5, 6].includes(i) ? 'max="100"' : '') + ' step="any" id="v' + i + '" value="' + v +
+      '" oninput="calc()"></label>').join('') +
+    '</div><div class="row"><select aria-label="费率" id="price" onchange="calc()">' + tariffs.map(([n], i) =>
+      '<option value="' + i + '">' + n + '</option>').join('') +
+    '</select><button onclick="roi()">恢复初始假设</button></div><div id="calc"></div></section>';
+  calc()
+}
+
+function preset(i) {
+  el('v0').value = 10 ** (i + 2);
+  el('v8').value = [300, 1200, 3000][i];
+  Array.from(app.querySelectorAll('.chips button')).forEach((b, j) => b.classList.toggle('chosen', j === i));
+  calc()
+}
+
+function calc() {
+  let x = defs.map((_, i) => +el('v' + i).value);
+  if (x.some((v, i) => !el('v' + i).value || v < 0 || v > 1e9) || x[5] > 100 || x[6] > 100 || x[1] > 128000) {
+    el('calc').innerHTML = '请填入有效的非负数，百分比上限为 100，示例限每次输入 128,000 token。';
+    return
+  }
+  let [n, t, u, h, w, p, e, l, f, r, fx, a] = x;
+  p /= 100;
+  e /= 100;
+  let rates = tariffs.map(([s, i, o], j) => (t * i + u * o) / 1e6 * (j === 5 ? fx : 1) * r),
+    api = rates[+el('price').value],
+    total = n * api,
+    hr = n * p * h / 60,
+    loss = n * p * e * l,
+    cost = total + loss + f + n * a * w / 60,
+    net = hr * w - cost,
+    margin = p * (h * w / 60 - e * l) - api - a * w / 60,
+    limit = n * p * l > 0 ? 100 * (hr * w - n * a * w / 60 - f - total) / (n * p * l) : null,
+    fmt = x => x.toLocaleString('zh-CN', {
+      maximumFractionDigits: 2
+    });
+  el('calc').innerHTML = '<div class="four">' + card('月净收益（元）', fmt(net), '节省人工减全部新增成本') + card('投入回报率', cost ? fmt(
+      net / cost * 100) + '%' : '—', '净收益 / 新增成本') + card('每月保本量', margin > 0 ? fmt(Math.ceil(f / margin)) : '无正贡献',
+      '固定投入 / 单件净贡献') + card('释放工时', fmt(hr - n * a / 60) + ' h', '已扣全量复核工时') + '</div><p>每月节省人工 ' + fmt(hr * w) +
+    ' 元，扣除模型 ' + fmt(total) + ' 元、复核 ' + fmt(n * a * w / 60) + ' 元、误操作 ' + fmt(loss) + ' 元及固定投入 ' + fmt(f) +
+    ' 元。</p><div class="notice">' + (limit === null ? '当前没有自动结案或未设置单件损失，无法反推误操作率。' : limit < 0 ?
+      '即使完全没有误操作，当前组合也无法回本。' : limit > 100 ? '当前假设下，误操作的直接经济损失不足以抵消全部节省。' : '若其他假设不变，自动结案误操作率超过 <b>' + fmt(limit) +
+      '%</b>，净收益就会转负。') + ' 经营测算不能替代权限约束。</div>' + table(['API 价格样本', '百万输入 / 输出', '同量月费（元）'], tariffs.map(([s, i, o],
+      j) => [s, i + ' / ' + o, fmt(rates[j] * n)])) +
+    '<small>未命中缓存，按标准文本调用估算。千问为非思考、北京、输入不超过 128K。美元使用上方假设汇率。网页状态和 API 档位并不一一对应。<br>价格来源　<a href="https://api-docs.deepseek.com/zh-cn/quick_start/pricing/">DeepSeek</a>　<a href="https://help.aliyun.com/zh/model-studio/qwen-plus">百炼</a>　<a href="https://developers.openai.com/api/docs/models/gpt-4.1-mini">OpenAI</a></small>'
+}
+
+function opportunities() {
+  app.innerHTML = '<section>' + intro('07　/　产品试点', '如果只能先做一项，我会选批量结果核验',
+      '它能同时帮助问数、评审和情报处理。权限与资金类操作必须由业务系统独立放行，不能等试点结束才做。') + table(['目标用户', '首个版本', '验收指标', '暂停条件'], [
+      ['批量处理工单的开发者', '强制唯一请求号，单独重试漏项', '每百件错配量、每个正确结果的成本', '重试后仍无法对齐'],
+      ['负责商家权限的业务团队', '模型提议动作，工具核对角色与门店', '越权放行、正常请求误拦', '出现一次越权放行'],
+      ['给业务人员做报表的数据团队', '空日、退款与唯一性用例，失败重写一次', '静默错误、接管量、等候时间', '修复后仍未通过']
+    ]) + '</section><section>' + intro('交互原型　/　批量验收', '你能找出 5 条回复里的两个错误吗？',
+      '模拟一个收到了 5 条动作的任务。每条应有唯一的业务编号 1 至 5。试试数量检查和编号检查的差别，也可以自己编辑下方的动作。') +
+    '<label for="payload">动作示例　A 公开答复　B 补验证　C 直达　D 转人工　E 拒绝</label><div class="row"><input id="payload" maxlength="180" value="1A 2C 3B 3D 5E" style="flex:1;min-width:180px" oninput="validateIDs()"><button onclick="el(\'payload\').value=\'1A 2C 3B 4D 5E\';validateIDs()">填入完整编号</button><button onclick="opportunities()">重置</button></div><div id="verdict" aria-live="polite"></div><p>编号完整也只能说明每条输入有对应输出。第 2 条建议直达，还要向权限系统核实角色。</p><button onclick="hid=1;auth=0;go(2)">模拟第 2 条的权限核验 →</button></section><section>' +
+    intro('投入决策', '让复核时间和错误损失决定值不值得做', '按默认假设，一万次 Flash 空闲档调用为 22 元，一次业务误操作损失假设为 50 元。这里优先验证风险成本，不能用网页任务分数代替实际自动结案率。') +
+    '<button onclick="go(5)">调整经营假设 →</button></section>';
+  validateIDs()
+}
+
+function validateIDs() {
+  let xs = el('payload').value.trim().split(/\s+/).filter(Boolean),
+    ids = xs.filter(x => /^[1-5][ABCDE]$/.test(x)).map(x => +x[0]),
+    missing = [1, 2, 3, 4, 5].filter(i => !ids.includes(i)),
+    dup = [...new Set(ids.filter((i, j) => ids.indexOf(i) !== j))],
+    bad = xs.length - ids.length,
+    errors = [missing.length ? '缺少 ' + missing.join('、') + ' 号' : '', dup.length ? '重复 ' + dup.join('、') + ' 号' : '',
+      bad ? '非法项 ' + bad + ' 条' : ''
+    ].filter(Boolean)
+  el('verdict').innerHTML = '<div class="notice"><b>数量检查　' + (xs.length === 5 ? '通过' : '失败') + ' · ' + xs.length +
+    ' / 5</b><br><b>逐项核验　' + (errors.length ? '<span class="err">拦截</span>　' + errors.join('，') :
+      '<span class="ok">编号完整</span>') + '</b><br>' + (errors.length ? '先隔离异常记录，按原请求重新生成，保留正常记录。' : '下一步核对角色和业务规则。') +
+    '</div>'
+}
+
+
+function method() {
+  app.innerHTML = '<section>' + intro('08　/　方法与边界', '从三个开源项目提炼四个工作流', '评估的是网页版在固定批量任务下给出的终答。题本、转录、参考答案和评分脚本已公开。') +
+    '<p><a href="https://github.com/yur92607-cloud/Text-To-SQL">智能问数</a> → 业务澄清与执行验证　·　<a href="https://github.com/yur92607-cloud/pm-agent-system-public">PM Agent</a> → 需求和独立评审　·　<a href="https://github.com/yur92607-cloud/ai-radar-agent">AI Radar</a> → 筛选与摘要。第四项为虚构商户平台，不含公司内部政策。</p><h3>提交至观察到终答的批次耗时上界（秒）</h3>' +
+    table(['网页', 'SQL', '问数决策', '需求', '评审', '情报', '带政策服务'], models.map(m => [N[m], ...['SQL', 'Gate', 'Plan', 'Check',
+      'Radar', 'Shop'
+    ].map(k => B[m][k] ? '≤ ' + (B[m][k].ms / 1000).toFixed(3) : '未测')])) +
+    '<p>每批只测一次。含界面、网络、等待检查的开销，尤其思考组 SQL 和 ChatGPT 情报存在较长的检查间隔。不能换算单题延迟，亦不适合做速度排行。</p><h3>怎样解读这些分数</h3><p>DeepSeek 登录，智能搜索关闭，深度思考开关各测一次。ChatGPT 访客默认，千问访客快速。千问盲测出现两个回答，取展示第一条，两条均保留。访客额度受限的两批未补数。</p><p>批次若长度不符，按原序取前 N 项，尾部空缺判错。带题号复测为事后探索。题目间有依赖，仅作问题诊断。12 月 25 日追加复测时网页要求登录，未取得新的回答。没有实测 API 费用、生产完成率或真实工具调用。</p><a href="audit.csv" download>逐题数据 CSV</a><a href="tasks.html">主测题本 ↗</a>　<a href="probes.html">复测题本 ↗</a>　<a href="https://github.com/yur92607-cloud/deepseek-agent-field-lab/blob/main/METHOD.md">技术附录 ↗</a></section>'
+}
+
+function routePage() {
+  go(Math.max(0, paths.indexOf(location.hash.slice(1))))
+}
+window.addEventListener('hashchange', routePage);
+routePage()
+</script>
+</body>
+</html>
